@@ -58,7 +58,7 @@ export default function SupportPage() {
       <a className="skip-link" href="#contenido-soporte">Saltar al contenido principal</a>
       <Navbar items={supportNavigation} homeHref="/" />
       <main id="contenido-soporte">
-        <SupportHero photo={photos.consultation} />
+        <SupportHero />
         <ProblemsSection />
         <DiagnosticSequence />
         <SupportServices />

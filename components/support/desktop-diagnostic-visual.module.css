@@ -1,0 +1,122 @@
+.scene { position: relative; width: 100%; max-width: 800px; margin: auto; aspect-ratio: 760 / 660; isolation: isolate; --stability: 0; --dock: 0; }
+.diagram { position: relative; z-index: 2; display: block; width: 100%; height: 100%; fill: none; color: #88c6df; stroke: currentColor; stroke-width: 1; }
+.diagram :is(path, circle, ellipse, rect) { vector-effect: non-scaling-stroke; }
+.diagram text { stroke: none; fill: #c7e7f4; font-family: "Space Grotesk", sans-serif; font-size: 17px; letter-spacing: 0; }
+.atmosphere { stroke: none; opacity: .9; transition: opacity 500ms; }
+.orbits { stroke: #4796bf; opacity: .18; }
+.orbits circle { fill: #86d3ec; stroke: none; }
+.highOrbit { stroke-dasharray: 2 8; opacity: .5; }
+.floorLight { stroke: none; }
+.floorRing { stroke: #3983aa; opacity: .3; }
+.rearShell { stroke: #46788e; stroke-width: .7; }
+.sideWall { stroke: #3c6c84; stroke-width: .6; }
+.body { stroke-width: 1.2; }
+.screenFrame { stroke: #5796b6; stroke-width: .7; }
+.chin { stroke: #477994; stroke-width: .6; }
+.outline { fill: none; stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.camera { fill: #99dcef; stroke: none; opacity: .6; }
+.signature { stroke: #bfdce7; stroke-width: 1.8; opacity: .8; }
+.stand { stroke: #5e8ba2; stroke-width: .8; }
+.foot { stroke: #92b8cb; stroke-width: .8; }
+.footEdge { fill: #14364c; stroke: #497a95; stroke-width: .7; }
+.metalHighlight { stroke: #b4d7e6; opacity: .3; stroke-width: .6; }
+.screenLight { stroke: none; opacity: calc(.55 + .4 * var(--stability)); }
+.screenReticle { stroke: #6bb9db; stroke-dasharray: 1 6; opacity: .2; }
+.reticleCorners { stroke: #77c7e8; opacity: .45; }
+.screenGrid { stroke: #5ca7cb; opacity: .1; }
+.routes { stroke: #6ec5e7; opacity: .4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--stability)); }
+.signal { stroke: #b2eeff; stroke-width: 1.7; stroke-dasharray: .018 .24; opacity: .5; }
+.analysisRing { opacity: calc(.4 + .6 * var(--stability)); }
+.ringTrack { stroke: #62b1d4; opacity: .23; stroke-dasharray: 1 7; }
+.ringGlow { stroke: #55c9ff; stroke-width: 9; opacity: calc(.03 + .08 * var(--stability)); }
+.ringLight { stroke: #9ee9ff; stroke-width: 1.7; opacity: .9; }
+.innerRing { stroke: #58aad0; stroke-width: .7; opacity: .45; }
+.core { stroke: #98d8ed; }
+.chipDepth { fill: #12334e; stroke: #3a7193; }
+.corePlate { stroke: #a6eaff; stroke-width: 1.15; }
+.coreInset { stroke: #7bb9d6; opacity: .5; }
+.core > svg { color: #e0f9ff; }
+.pins { stroke: #8fd9f3; opacity: .6; }
+.diagram .hardwareLabel { fill: #8ec9e2; font-size: 12px; }
+.screenNodes { fill: #c6f5ff; stroke: none; opacity: calc(.3 + .7 * var(--stability)); }
+.reflection { stroke: none; }
+.panelConnections { stroke: #8ad5f0; stroke-width: .8; }
+.panelConnections path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .12; }
+.panelShadow { fill: #030e1d; stroke: #23516b; opacity: .65; }
+.panelSurface { stroke: #4688aa; stroke-width: .9; }
+.panelRim { stroke: #b4e9fa; stroke-width: .8; opacity: .5; }
+.panelModule { stroke: #9bd5ec; fill: rgba(106,190,224,.06); stroke-width: .9; }
+.panelDivider { stroke: #7db4cc; opacity: .18; }
+.panelNode { fill: #a9e8fa; stroke: none; }
+.systemTrace { stroke: #b8edf7; stroke-width: 1.1; opacity: var(--zone-complete); }
+.systemIrregular { stroke: #92bed5; stroke-width: 1; opacity: calc(1 - var(--zone-complete)); stroke-dasharray: 12 6 4 9; }
+.diagram .coolingLabel { font-size: 14px; }
+.coolingRing { stroke: #85c6e4; stroke-width: 1; }
+.coolingInner { stroke: #91cee8; stroke-dasharray: 2 4; opacity: .6; }
+.airflow { stroke: #7cbedb; opacity: .5; }
+.panelFloat { transform: none; }
+.diagnosticZone { --zone-complete: 0; --zone-active: 0; opacity: calc(.62 + .38 * var(--zone-complete)); }
+.diagnosticZone[data-status="scanning"] text { fill: #e3faff; }
+.diagnosticZone[data-status="scanning"] .panelModule { stroke: #dbf9ff; }
+.diagnosticZone[data-status="stable"] .panelModule { stroke: #b8e9f7; }
+.zoneFocus { fill: rgba(83,190,229,.07); stroke: #91e2ff; stroke-width: .8; opacity: var(--zone-active); }
+.unstableRoutes { stroke: #84b7d1; stroke-dasharray: 11 7 3 8; opacity: calc((1 - var(--stability)) * .45); }
+.unstableRoutes path { opacity: .65; }
+.orbitRoute { stroke: #64b8e2; stroke-width: .8; opacity: .12; }
+.connectionOverlay { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; }
+.depthLayer { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.backLayer { z-index: 1; }
+.connectionOverlay path { vector-effect: non-scaling-stroke; }
+.orbitalCore { position: absolute; z-index: 4; left: 50.2631579%; top: 42.7272727%; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform, opacity; --dock: 0; --orb-tail-opacity: 0; }
+.orbitalCore[data-orbit-core="back"] { z-index: 1; }
+.orbGraphic { position: absolute; left: 0; top: 0; width: calc(70px * var(--scene-scale,1)); height: calc(70px * var(--scene-scale,1)); transform: translate(-50%,-50%); fill: none; }
+.orbGraphic :is(path, circle) { vector-effect: non-scaling-stroke; }
+.orbTailRotation { transform: rotate(var(--orb-angle,0deg)); }
+.orbTail { stroke-width: 1.5; opacity: var(--orb-tail-opacity); }
+.orbHalo { stroke: none; opacity: .85; transition: opacity 300ms; }
+.orbRing { stroke: #a0e7ff; stroke-width: .8; opacity: .55; }
+.orbBody { stroke: #d3f8ff; stroke-width: .7; }
+.orbPoint { fill: #f1fdff; stroke: none; }
+.orbTicks { stroke: #83d1ed; stroke-width: .6; opacity: calc(.35 * (1 - var(--dock))); }
+.orbScan { stroke: #d3f7ff; stroke-width: 1; opacity: 0; }
+.orbitalCore[data-review="true"] .orbScan { animation: orbit-review 560ms ease-in-out both; }
+
+.deviceReveal, .screenReveal, .panelReveal, .systemReveal, .coolingReveal { opacity: 1; }
+.scene[data-entered="true"] .diagram { animation: station-reveal 1.2s ease-out both; }
+.scene[data-visible="false"] * { animation-play-state: paused !important; }
+.scene[data-ready="true"] .orbitalCore[data-orbit-core="front"] .orbHalo { animation: orbit-breathe 8s ease-in-out infinite; }
+.scene[data-ready="true"] .orbitalCore[data-orbit-core="front"] .orbScan { animation: orbit-idle-scan 12s ease-in-out infinite; }
+.scene[data-ready="false"] .signal { opacity: 0; }
+.scene[data-ready="true"] .unstableRoutes { display: none; }
+.scene:hover .orbHalo { opacity: 1; }
+.scene:hover .orbRing { stroke: #d1f8ff; }
+
+@keyframes station-reveal { from { opacity: .05; } to { opacity: 1; } }
+@keyframes orbit-review { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .7; } 85% { opacity: .7; } 100% { opacity: 0; transform: translateY(42px); } }
+@keyframes orbit-breathe { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes orbit-idle-scan { 0%,30% { opacity: 0; transform: translateY(0); } 40% { opacity: .45; } 60% { opacity: .45; transform: translateY(42px); } 70%,100% { opacity: 0; transform: translateY(42px); } }
+
+@media (max-width: 767px) {
+  .scene { max-width: 600px; }
+  .diagram text { font-size: 22px; }
+  .diagram .coolingLabel { font-size: 17px; }
+  .diagram .hardwareLabel { font-size: 16px; }
+  .highOrbit, .screenGrid, .pins, .panelShadow, .ringTrack, .orbTicks { display: none; }
+  .panelFloat, .screenNodes circle, .screenLight { animation: none; }
+  .orbitalCore[data-review="true"] .orbScan { animation-duration: 480ms; }
+  .scene [data-desktop-depth] { transform: none !important; }
+}
+@media (hover: none) {
+  .scene [data-desktop-depth] { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { --stability: 1 !important; --dock: 1 !important; }
+  .scene *, .scene *::before, .scene *::after { animation: none !important; transition: none !important; }
+  .unstableRoutes, .orbTail, .orbScan, .scene [data-orbit-core="back"] { display: none; }
+  .outline { stroke-dashoffset: 0; opacity: 1; }
+  .scene [data-desktop-depth], .deviceReveal, .screenReveal, .panelReveal, .panelFloat { transform: none !important; opacity: 1 !important; }
+  .signal { stroke-dashoffset: 0; }
+  .diagnosticZone { --zone-complete: 1 !important; --zone-active: 0 !important; }
+  .panelConnections path { stroke-dashoffset: 0 !important; opacity: .23 !important; }
+  .scene [data-orbit-core="front"] { transform: none !important; opacity: .4 !important; }
+}

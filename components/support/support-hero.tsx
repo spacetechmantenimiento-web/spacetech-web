@@ -1,18 +1,12 @@
-import Image from "next/image";
 import { ArrowDown, MapPin } from "lucide-react";
+import { DesktopDiagnosticVisual } from "./desktop-diagnostic-visual";
 import { diagnosticUrl, supportPrinciples } from "./support-data";
 import { SupportLink } from "./support-ui";
 import styles from "./support.module.css";
 
-export function SupportHero({ photo }: { photo: string | null }) {
+export function SupportHero() {
   return <section id="inicio" className={styles.hero} data-support-scene>
-    <div className={`${styles.heroMedia} ${photo ? styles.humanMedia : ""}`}>
-      <Image src={photo ?? "/images/space-tech-hero.png"} alt={photo ? "Técnico ayudando a una clienta frente a una laptop" : "Visual tecnológico de una laptop, con iluminación azul y líneas orbitales"} fill priority sizes="(max-width: 767px) 100vw, 58vw" />
-      <div className={styles.imageVeil} aria-hidden />
-      <div className={styles.photoLabels} aria-hidden><span>CPU</span><span>TEMP</span><span>SSD</span><span>RAM</span><span>SYSTEM</span></div>
-      <span className={styles.heroBrackets} aria-hidden /><span className={styles.heroScanNode} aria-hidden />
-      <span className={styles.scan} aria-hidden />
-    </div>
+    <div className={styles.heroMedia}><DesktopDiagnosticVisual /></div>
     <div className={styles.container}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>Soporte técnico · CDMX</p>

@@ -5,10 +5,17 @@ import {
   Code2,
   Database,
   Globe2,
+  Gauge,
   HardDrive,
+  LayoutTemplate,
+  MemoryStick,
   MonitorCog,
   Network,
+  Power,
   ShoppingBag,
+  Store,
+  Thermometer,
+  TriangleAlert,
   Wrench
 } from "lucide-react";
 
@@ -30,28 +37,62 @@ export const navItems = [
 
 export const serviceGroups = [
   {
+    id: "tech-care",
     eyebrow: "01 / TECH CARE",
-    title: "Tecnología que simplemente funciona.",
-    description: "Diagnosticamos, protegemos y optimizamos tus equipos para que trabajes con continuidad y tranquilidad.",
+    descriptor: "Soporte técnico, reparación y mantenimiento.",
+    title: "Tu equipo vuelve a funcionar como debe.",
+    description: "Diagnosticamos, reparamos, mantenemos y optimizamos computadoras para que puedas volver a trabajar, estudiar, crear o jugar sin complicaciones.",
     icon: MonitorCog,
     tone: "cyan",
-    items: ["Diagnóstico y reparación", "Mantenimiento preventivo", "Optimización y hardware", "Recuperación de información", "Instalación de software"]
+    needs: [
+      { label: "Mi equipo está lento", icon: Gauge, focus: "performance" },
+      { label: "Se calienta", icon: Thermometer, focus: "cooling" },
+      { label: "No enciende", icon: Power, focus: "power" },
+      { label: "Necesito mantenimiento", icon: Wrench, focus: "maintenance" },
+      { label: "Quiero mejorarlo", icon: MemoryStick, focus: "upgrade" },
+      { label: "Tengo un error", icon: TriangleAlert, focus: "system" }
+    ],
+    items: ["Diagnóstico y reparación", "Mantenimiento preventivo y correctivo", "Hardware e instalación de software", "Actualización de RAM, SSD y almacenamiento", "Optimización de equipos", "Respaldo y recuperación de información, sujetos a viabilidad", "Armado y actualización de PCs", "Gaming, trabajo, estudio y diseño", "Servicio a domicilio, sujeto a cobertura"],
+    cta: "Necesito soporte técnico",
+    href: "/soporte-tecnico"
   },
   {
+    id: "digital",
     eyebrow: "02 / DIGITAL",
-    title: "Una presencia digital a la altura de tu negocio.",
-    description: "Diseñamos experiencias web claras, rápidas y preparadas para convertir atención en oportunidades.",
+    descriptor: "Páginas web y presencia digital.",
+    title: "Haz que tu negocio también funcione online.",
+    description: "Diseñamos experiencias digitales profesionales, rápidas y preparadas para convertir atención en oportunidades.",
     icon: Globe2,
     tone: "blue",
-    items: ["Páginas y sitios corporativos", "Landing pages", "Catálogos digitales", "Tiendas en línea", "SEO básico"]
+    needs: [
+      { label: "Necesito una página web", icon: Globe2, focus: "website" },
+      { label: "Quiero vender en línea", icon: ShoppingBag, focus: "commerce" },
+      { label: "Quiero mostrar mis servicios", icon: LayoutTemplate, focus: "catalog" },
+      { label: "Necesito una landing page", icon: Code2, focus: "landing" },
+      { label: "Quiero una presencia profesional", icon: Store, focus: "brand" }
+    ],
+    items: ["Páginas y sitios corporativos", "Landing pages", "Catálogos digitales", "Tiendas en línea", "SEO básico"],
+    cta: "Quiero una página web",
+    href: "#contacto"
   },
   {
+    id: "business-systems",
     eyebrow: "03 / BUSINESS SYSTEMS",
-    title: "Sistemas que mueven la operación.",
-    description: "Construimos herramientas que ordenan procesos, conectan información y liberan tiempo para crecer.",
+    descriptor: "Software, POS y automatización para negocios.",
+    title: "Tecnología que hace más fácil operar.",
+    description: "Creamos herramientas que organizan procesos, conectan información y reducen tareas repetitivas.",
     icon: Network,
     tone: "violet",
-    items: ["Sistemas administrativos y POS", "Automatización de procesos", "Software personalizado", "Herramientas empresariales", "Integraciones"]
+    needs: [
+      { label: "Necesito un punto de venta", icon: Store, focus: "sale" },
+      { label: "Quiero automatizar procesos", icon: Bot, focus: "automation" },
+      { label: "Necesito un sistema administrativo", icon: Database, focus: "administration" },
+      { label: "Quiero organizar mi negocio", icon: Network, focus: "operation" },
+      { label: "Necesito software a medida", icon: Code2, focus: "custom" }
+    ],
+    items: ["Sistemas administrativos y POS", "Automatización de procesos", "Software personalizado", "Herramientas empresariales", "Integraciones"],
+    cta: "Quiero optimizar mi negocio",
+    href: "#contacto"
   }
 ];
 

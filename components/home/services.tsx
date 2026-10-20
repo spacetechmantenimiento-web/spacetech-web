@@ -1,48 +1,86 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { useInView } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { serviceGroups } from "@/components/home/site-data";
+import { ServiceVisual } from "./service-visuals";
+import styles from "./services.module.css";
+
+function ServiceRow({ group }: { group: typeof serviceGroups[number] }) {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: "-60px 0px", amount: .12 });
+  const [selected, setSelected] = useState<number | null>(null);
+  const [preview, setPreview] = useState<number | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const activeIndex = preview ?? selected;
+  const activeNeed = activeIndex === null ? null : group.needs[activeIndex];
+
+  return (
+    <article
+      ref={ref}
+      className={styles.row}
+      data-service={group.id}
+      data-tone={group.tone}
+      data-in-view={inView}
+      data-engaged={hovered || focused}
+      aria-labelledby={`${group.id}-title`}
+      onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={() => { setHovered(false); setPreview(null); }}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+    >
+      <header className={styles.brand}>
+        <div className={styles.brandName}><span className={styles.icon}><group.icon size={21} strokeWidth={1.5} aria-hidden /></span><p>{group.eyebrow}</p></div>
+        <p className={styles.descriptor}>{group.descriptor}</p>
+      </header>
+      <div className={styles.intro}>
+        <h3 id={`${group.id}-title`}>{group.title}</h3>
+        <p>{group.description}</p>
+      </div>
+      <div className={styles.needs} role="group" aria-label={`Necesidades de ${group.eyebrow.split(" / ")[1]}`}>
+        {group.needs.map(({ label, icon: Icon }, index) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={selected === index}
+            aria-controls={`${group.id}-visual`}
+            aria-describedby={group.id === "tech-care" ? "tech-care-note" : undefined}
+            data-active={activeIndex === index}
+            onClick={() => { setSelected(index); setPreview(null); }}
+            onPointerEnter={event => { if (event.pointerType === "mouse") setPreview(index); }}
+            onPointerLeave={() => setPreview(null)}
+            onFocus={() => setPreview(index)}
+            onBlur={() => setPreview(null)}
+          >
+            <Icon size={20} strokeWidth={1.5} aria-hidden /><span>{label}</span><ArrowRight size={16} className={styles.needArrow} aria-hidden />
+          </button>
+        ))}
+      </div>
+      <ServiceVisual category={group.id} focus={activeNeed?.focus ?? "overview"} />
+      <div className={styles.actions}>
+        <Link href={group.href} className={styles.cta}>{group.cta}<ArrowUpRight size={19} aria-hidden /></Link>
+        <details className={styles.details}>
+          <summary>Servicios y opciones<Plus size={18} aria-hidden /></summary>
+          <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+        </details>
+      </div>
+    </article>
+  );
+}
 
 export function Services() {
   return (
-    <section id="servicios" className="services-section section-shell relative overflow-hidden border-t border-white/[0.07]">
+    <section id="servicios" aria-labelledby="services-title" className={`services-section section-shell relative overflow-hidden border-t border-white/[0.07] ${styles.section}`}>
       <div className="section-glow section-glow-right" aria-hidden="true" />
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
-        <div className="section-intro grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
-          <p className="section-kicker">Lo que hacemos</p>
-          <h2 className="section-title max-w-4xl">Tres capacidades.<br /><span className="text-slate-500">Un mismo estándar.</span></h2>
+        <div className={styles.heading}>
+          <p className={styles.kicker}>Soluciones SpaceTech</p>
+          <div><h2 id="services-title">¿Qué necesitas<br /> <span>resolver hoy?</span></h2><p className={styles.lead}>Reparamos y optimizamos tus equipos, construimos tu presencia digital y desarrollamos sistemas para hacer crecer tu negocio.</p></div>
         </div>
-
-        <div className="service-list mt-16">
-          {serviceGroups.map((group, index) => (
-            <motion.article
-              key={group.eyebrow}
-              initial={{ y: 24 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.65, delay: index * 0.06 }}
-              className={`service-row service-tone-${group.tone}`}
-            >
-              <div className="flex items-start gap-4">
-                <span className="service-icon"><group.icon className="size-5" aria-hidden /></span>
-                <p className="service-eyebrow">{group.eyebrow}</p>
-              </div>
-              <div>
-                <h3>{group.title}</h3>
-                <p className="mt-4 max-w-xl leading-7 text-slate-400">{group.description}</p>
-                {index === 0 && <Link href="/soporte-tecnico" className="footer-contact-primary mt-6">Explorar soporte técnico <ArrowUpRight className="size-4" aria-hidden /></Link>}
-              </div>
-              <div className="grid gap-3">
-                {group.items.map((item) => (
-                  <span key={item} className="flex items-center gap-3 text-sm text-slate-300"><Check className="size-4 text-cyan-300" aria-hidden />{item}</span>
-                ))}
-              </div>
-              <a href={index === 0 ? "/soporte-tecnico" : "#contacto"} className="service-arrow" aria-label={`Conocer ${group.eyebrow}`}><ArrowUpRight className="size-5" /></a>
-            </motion.article>
-          ))}
-        </div>
+        <div className={styles.list}>{serviceGroups.map(group => <ServiceRow key={group.id} group={group} />)}</div>
       </div>
     </section>
   );
