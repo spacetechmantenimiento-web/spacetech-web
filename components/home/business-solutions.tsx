@@ -9,12 +9,6 @@ export function BusinessSolutions() {
   return (
     <section id="nosotros" className="business-section section-shell relative overflow-hidden border-y border-white/[0.07]">
       <div className="section-mesh" aria-hidden="true" />
-      <div className="business-atmosphere" aria-hidden="true">
-        <span className="business-orbit business-orbit-wide" />
-        <span className="business-orbit business-orbit-tight" />
-        <span className="business-node business-node-a" />
-        <span className="business-node business-node-b" />
-      </div>
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12">
         <motion.div initial={{ y: 28 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }} className="business-panel">
           <div className="business-heading">

@@ -11,3 +11,6 @@ yarn-error.log*
 pnpm-debug.log*
 .DS_Store
 *.tsbuildinfo
+
+# Material interno de marca (no se publica)
+kit-rediseno/

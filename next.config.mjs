@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Oculta solo la insignia de desarrollo, que tapaba el porcentaje de la escena.
+  devIndicators: false,
   images: {
     formats: ["image/avif", "image/webp"]
   },

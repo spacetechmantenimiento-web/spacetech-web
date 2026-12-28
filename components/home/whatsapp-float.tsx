@@ -8,7 +8,11 @@ export function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > window.innerHeight * 0.62);
+    // En la portada espera a que termine la escena protagonista: ahí ya hay un botón de WhatsApp.
+    const launch = document.querySelector<HTMLElement>("[data-launch]");
+    const update = () => setVisible(launch
+      ? launch.getBoundingClientRect().bottom < window.innerHeight * 0.6
+      : window.scrollY > window.innerHeight * 0.62);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);

@@ -7,10 +7,19 @@ import "@fontsource/space-grotesk/400.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/600.css";
 import "@fontsource/space-grotesk/700.css";
-import "@fontsource/orbitron/700.css";
-import "@fontsource/orbitron/800.css";
-import "@fontsource/orbitron/900.css";
+import localFont from "next/font/local";
 import "./globals.css";
+
+// Sora se sirve desde @fontsource/sora, pero con next/font: se precarga y reserva
+// el ancho correcto, para que los títulos no brinquen al cargar la tipografía.
+const sora = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/sora/files/sora-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../node_modules/@fontsource/sora/files/sora-latin-700-normal.woff2", weight: "700", style: "normal" }
+  ],
+  variable: "--font-sora",
+  display: "swap"
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.spacetech.com.mx"),
@@ -35,10 +44,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-64.png", sizes: "64x64", type: "image/png" }
     ],
-    shortcut: "/favicon.svg",
+    shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }]
   },
   robots: {
@@ -77,7 +87,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050816"
+  themeColor: "#050B1F"
 };
 
 export default function RootLayout({
@@ -86,8 +96,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-MX">
-      <body className="bg-void font-sans text-frost antialiased">
+    <html lang="es-MX" className={sora.variable}>
+      <body className="bg-noche font-sans text-white antialiased">
         <noscript>
           <style>{`.premium-site [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>

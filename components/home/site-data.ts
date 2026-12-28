@@ -21,6 +21,8 @@ import {
 
 export const whatsappUrl =
   "https://wa.me/525655745468?text=Hola%20Space%20Tech%2C%20quiero%20conocer%20sus%20soluciones%20tecnol%C3%B3gicas";
+export const quoteWhatsappUrl =
+  "https://wa.me/525655745468?text=Hola%20SpaceTech%2C%20quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio.";
 export const appointmentWhatsappUrl =
   "https://wa.me/525655745468?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Space%20Tech%20para%20un%20servicio%20t%C3%A9cnico.";
 export const mapsUrl =
@@ -29,8 +31,9 @@ export const mapsEmbedUrl =
   "https://www.google.com/maps?q=Eje%201%20Nte.%20135%2C%20Moctezuma%202da%20Secc%2C%20Venustiano%20Carranza%2C%2015530%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX&output=embed";
 
 export const navItems = [
-  { label: "Servicios", href: "#servicios" },
-  { label: "Soluciones", href: "#soluciones" },
+  { label: "Soluciones", href: "#servicios" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Soporte", href: "#soporte" },
   { label: "Nosotros", href: "#nosotros" },
   { label: "Contacto", href: "#contacto" }
 ];

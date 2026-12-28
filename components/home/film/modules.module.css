@@ -1,0 +1,64 @@
+.top, .face { color: var(--profundo); font-family: Inter, system-ui, sans-serif; line-height: 1.2; text-align: left; }
+.top { display: flex; align-items: center; gap: 1.6em; height: 6.6em; flex: none; padding: 0 2em; background: var(--profundo); color: #fff; }
+.top strong { font: 600 2.2em/1 var(--sora); }
+.top > span { flex: 1; font-size: 1.7em; color: #c9d8f8; }
+.top em { font-size: 1.6em; font-style: normal; color: #c9d8f8; }
+.top i { border-radius: 2em; background: var(--principal); padding: .5em 1em; font-size: 1.7em; font-style: normal; font-weight: 600; }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 1.6em; background: #fff; padding: 1.5em 1.7em; box-shadow: 0 .1em .2em rgba(10, 42, 107, .06), 0 .8em 1.6em -.6em rgba(10, 42, 107, .16); }
+.face header { display: flex; align-items: center; gap: 1em; }
+.face header > span { display: grid; width: 3.6em; height: 3.6em; place-items: center; border-radius: 1em; background: #e2ebfe; color: var(--principal); }
+.face header svg { width: 2.1em; height: 2.1em; }
+.face h4 { flex: 1; font: 600 2.1em/1 var(--sora); }
+.face header small { font-size: 1.6em; color: #4a609a; }
+.rows, .people, .stock { display: flex; flex: 1; }
+.rows { flex-direction: column; justify-content: space-evenly; }
+.rows p { display: flex; align-items: center; gap: .7em; font-size: 1.75em; font-weight: 600; }
+.rows p > svg { width: 2.2em; height: 2.2em; }
+.rows span { flex: 1; }
+.rows span small { margin-left: .5em; font-size: .9em; font-weight: 400; color: #4a609a; }
+.rows em { font-style: normal; }
+.rows em + span { font-weight: 400; color: #4a609a; }
+.rows b { display: inline-flex; align-items: center; gap: .3em; border-radius: 2em; background: #e2ebfe; padding: .35em .85em; font-size: .92em; font-weight: 600; white-space: nowrap; }
+.rows b[data-on] { background: var(--principal); color: #fff; }
+.rows b svg { width: 1.1em; height: 1.1em; }
+.stock { gap: 1em; margin-top: 1em; }
+.stock p { display: grid; flex: 1; justify-items: center; align-content: center; border-radius: 1em; background: var(--claro); font-size: 1em; }
+.stock p { font-size: 1.6em; }
+.stock svg { width: 1.8em; height: 1.8em; }
+.stock strong { font: 600 1.7em/1.15 var(--sora); }
+.people { align-items: center; justify-content: space-around; }
+.people p { display: grid; justify-items: center; font-size: 1.7em; font-weight: 600; }
+.people i { display: grid; width: 2em; height: 2em; margin-bottom: .35em; place-items: center; border-radius: 50%; background: var(--profundo); color: #fff; font-size: 1.25em; font-style: normal; }
+.people p:nth-child(2) i { background: var(--principal); }
+.people p:nth-child(3) i { background: #7ea9f8; color: var(--profundo); }
+.people small { font-size: .88em; font-weight: 400; color: #4a609a; }
+
+.roll { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: bottom; line-height: 1.15; }
+.roll > span { display: block; }
+.roll b { display: block; font-weight: inherit; }
+
+/* Plano: el mismo contenido, dibujado en línea azul */
+.face[data-plan="true"] { border: .22em solid var(--principal); background: #fff; box-shadow: none; }
+.face[data-plan="true"] header > span, .face[data-plan="true"] .stock p { border: .15em solid var(--principal); background: none; }
+.face[data-plan="true"] .stock p { border-width: .1em; }
+.face[data-plan="true"] header { color: var(--principal); }
+.face[data-plan="true"] svg { --p1: #e2ebfe; --p2: #0d63f6; }
+.face[data-plan="true"] .rows b, .face[data-plan="true"] .people i { box-shadow: inset 0 0 0 .1em var(--principal); background: none; color: var(--principal); }
+.face[data-plan="true"] svg path { stroke-linejoin: round; }
+
+
+/* Pantallas de poca altura o angostas: menos texto y más grande. */
+@media (min-width: 1100px) and (max-height: 820px), (min-width: 1100px) and (max-width: 1339px) {
+  .face header small, .rows span small, .people small, .top > span { display: none; }
+  .top strong { flex: 1; }
+  .top em, .rows p, .people p { font-size: 2em; }
+  .top i { font-size: 1.95em; }
+  .stock p { font-size: 1.9em; }
+}
+/* Celular y tableta: módulos de una columna. */
+@media (max-width: 1099px) {
+  .top { height: 5.6em; justify-content: space-between; padding: 0 1.5em; }
+  .top > span, .top i { display: none; }
+  .face { padding: 1.3em 1.5em; }
+  .rows p { font-size: 1.6em; white-space: nowrap; }
+}

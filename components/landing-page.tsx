@@ -1,39 +1,34 @@
-"use client";
-
-import { MotionConfig } from "framer-motion";
 import { BusinessSolutions } from "@/components/home/business-solutions";
 import { FinalCTA } from "@/components/home/final-cta";
 import { Footer } from "@/components/home/footer";
-import { Hero } from "@/components/home/hero";
+import { Launch } from "@/components/home/launch";
 import { Location } from "@/components/home/location";
+import { MotionProvider } from "@/components/home/motion-provider";
 import { Navbar } from "@/components/home/navbar";
-import { ScrollStory } from "@/components/home/scroll-story";
+import { ProjectsSection } from "@/components/home/projects-section";
 import { Services } from "@/components/home/services";
-import { SpaceTechEcosystem } from "@/components/home/space-tech-ecosystem";
-import { Testimonials } from "@/components/home/testimonials";
+import { SupportSection } from "@/components/home/support-section";
 import { WhatsAppFloat } from "@/components/home/whatsapp-float";
-import { CinematicJourney } from "@/components/home/cinematic-journey";
 
 export function LandingPage() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="premium-site relative min-h-screen overflow-hidden bg-[#050608] text-white">
+    <MotionProvider>
+      {/* overflow-clip (no hidden) permite que la escena de portada quede fija. */}
+      <div className="premium-site relative min-h-screen overflow-clip text-white">
         <a href="#contenido-principal" className="skip-link">Saltar al contenido principal</a>
         <Navbar />
-        <CinematicJourney />
         <main id="contenido-principal">
-          <Hero />
+          <Launch />
           <Services />
-          <ScrollStory />
-          <SpaceTechEcosystem />
+          <ProjectsSection />
+          <SupportSection />
           <BusinessSolutions />
-          <Testimonials />
           <Location />
           <FinalCTA />
         </main>
         <Footer />
         <WhatsAppFloat />
       </div>
-    </MotionConfig>
+    </MotionProvider>
   );
 }
