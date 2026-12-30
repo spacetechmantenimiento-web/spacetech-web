@@ -1,5 +1,6 @@
 .page { background: #06111d; color: #eef7ff; overflow: clip; --support-muted: #a6becf; }
-.page h1, .page h2, .page h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: 0; }
+/* Sin peso propio (:where): cada sección decide su letra, sin importar el orden en que se junten los estilos. */
+:where(.page) :is(h1, h2, h3) { font-family: var(--sora); }
 .page section { scroll-margin-top: 16px; }
 .container { width: min(100%, 1440px); margin-inline: auto; padding-inline: 48px; }
 .section { position: relative; padding-block: 112px; border-top: 1px solid rgba(137,202,241,.1); }

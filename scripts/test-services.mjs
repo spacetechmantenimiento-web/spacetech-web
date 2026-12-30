@@ -39,6 +39,10 @@ for (const wide of [true, false]) {
   end.bodies.forEach((body, index) => assert.deepEqual([body.x, body.y, body.z].map(value => +value.toFixed(6)), [...stageOf(wide).nodes[index]]));
   assert.ok(sampleSolutions(0, wide, 0).power === 0 && sampleSolutions(0, wide, 1).power === 1, "La pantalla enciende al llegar");
 }
+// La PC es una sola caja cerrada: con la torre completa de Tech Care, Safari tapaba el monitor con un panel.
+const equipment = fs.readFileSync("components/home/solutions/equipment.tsx", "utf8");
+assert.ok(!equipment.includes("workshop/tower"), "La escena usa su propia torre");
+assert.equal(equipment.match(/function Computer\(\)[\s\S]*?\n}/)[0].match(/<Box/g).length, 1, "La torre es una sola caja");
 // La impresora libra la orilla de la mesa antes de bajar: no la atraviesa.
 for (const [wide, edge, depth] of [[true, 24, 17], [false, 14, 12]]) for (let index = 0; index <= SAMPLES; index++) {
   const { printer } = sampleSolutions(index / SAMPLES, wide);

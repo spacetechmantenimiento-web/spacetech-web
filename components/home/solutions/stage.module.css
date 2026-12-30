@@ -6,7 +6,7 @@
 .top { --w: 106em; --h: 48em; --r: 5em; --edge: #a9c5fb; top: -24em; }
 .top > b { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, #fff, #e6eefc); box-shadow: inset 0 0 0 .2em #c9daf8; }
 .shade { --sw: 50em; --sh: 20em; --ink: .22; position: absolute; left: calc(var(--sw) / -2); top: calc(var(--sh) / -2); width: var(--sw); height: var(--sh); background: radial-gradient(closest-side, rgba(10, 42, 107, var(--ink)), transparent); }
-.shade[data-for="computer"] { --sw: 40em; --sh: 24em; --ink: .32; }
+.shade[data-for="computer"] { --sw: 28em; --sh: 40em; --ink: .34; }
 .shade[data-for="printer"] { --sw: 34em; --sh: 28em; --ink: .34; }
 .shade[data-for="phone"] { --sw: 27em; --sh: 17em; --ink: .3; }
 .shade[data-for="stack"] { --sw: 76em; --sh: 44em; --ink: .13; }
@@ -15,7 +15,7 @@
   .object { --mw: 35em; --mh: 24.5em; --lift: 16em; left: 50%; top: calc(50% + 2.2rem); font-size: min(2.564cqw, (100cqh - 20.5rem) / 47, 15px); }
   .top { --w: 40em; --h: 28em; --r: 3em; top: -14em; }
   .shade { --sw: 20em; --sh: 12em; }
-  .shade[data-for="computer"] { --sw: 21em; --sh: 13em; }
+  .shade[data-for="computer"] { --sw: 15em; --sh: 18em; }
   .shade[data-for="printer"] { --sw: 26em; --sh: 18em; }
   .shade[data-for="phone"] { --sw: 21em; --sh: 11em; }
   .shade[data-for="stack"] { --sw: 38em; --sh: 24em; }

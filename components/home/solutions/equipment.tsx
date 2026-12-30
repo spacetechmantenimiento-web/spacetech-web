@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Cap, Mug, Shirt } from "../film/products";
 import { Box, Roll, Slab } from "./solids";
-import { Tower } from "@/components/support/workshop/tower";
 import styles from "./equipment.module.css";
 
 /** El monitor que se transforma: base fija, y un panel que al final también se da la vuelta. */
@@ -18,9 +17,10 @@ export function Monitor({ children, floating }: { children: ReactNode; floating:
   </>;
 }
 
+/** Torre propia de esta escena: una sola caja cerrada, sin piezas adentro. Safari se equivoca al ordenar muchas caras 3D juntas. */
 export function Computer() {
   return <div className={styles.part} data-s="computer" aria-hidden="true">
-    <div className={styles.tower}><Tower lite /></div>
+    <Box className={styles.cabinet} front={<i className={styles.cabinetFace}><b /><u /><u /><em /></i>} side={<i className={styles.cabinetSide}><b /><b /><em /></i>} top={<i className={styles.cabinetTop} />} />
   </div>;
 }
 
