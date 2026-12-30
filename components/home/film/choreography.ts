@@ -1,3 +1,5 @@
+import { clamp, ease, mix, ramp, track } from "./timing";
+
 /**
  * Coreografía de la película: función pura del scroll (0 a 1) a posiciones.
  * No toca el DOM, por eso scripts/test-launch.mjs la puede probar.
@@ -6,30 +8,12 @@
  * módulos del plano; el plano se separa en capas, se arma y se vuelve la laptop.
  * Las medidas están en em del objeto, con el origen en su centro.
  */
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
-const smooth = (t: number) => t * t * (3 - 2 * t);
-const ramp = (p: number, from: number, to: number) => clamp((p - from) / (to - from));
-const ease = (p: number, from: number, to: number) => smooth(ramp(p, from, to));
-
-/** Valor entre fotogramas clave: [avance, valor]. */
-function track(p: number, ...keys: readonly (readonly [number, number])[]) {
-  if (p <= keys[0][0]) return keys[0][1];
-  for (let index = 1; index < keys.length; index++) {
-    const [end, value] = keys[index];
-    const [start, before] = keys[index - 1];
-    if (p <= end) return mix(before, value, ease(p, start, end));
-  }
-  return keys[keys.length - 1][1];
-}
-
 /** Desde aquí la luz del visor ya cubrió la pantalla. */
 export const INSIDE = 0.285;
 /** Momento en que cada paso se ve completo (también lo usa la versión sin movimiento). */
 export const HOLDS = [0.335, 0.54, 0.69, 1] as const;
 const STEP_CHANGES = [0.405, 0.58, 0.762] as const;
-const CAPTIONS = [[0.265, 0.385], [0.45, 0.56], [0.595, 0.742], [0.777, 2]] as const;
-const CAPTION_FADE = 0.02;
+const CAPTIONS = [[0.275, 0.39], [0.488, 0.568], [0.608, 0.75], [0.79, 2]] as const;
 /** Orden de despegue: primero lo que está más cerca, para que ninguna pieza atraviese a otra. */
 const takeoff = { pedidos: 0, clientes: 1, cotizaciones: 2, inventario: 3 } as const;
 const FLIGHT = 0.08;
@@ -60,7 +44,7 @@ function layoutOf({ wide, spread: g }: Layout) {
     build: { w: 76, h: 47, y: -3, scale: 0.84, rx: 56, rz: -30, gap: 16 },
     publish: { x: 0.7, y: -0.2, h: 47, scale: 0.87, bezel: 1.5 },
     phone: { from: [6, -0.2], over: [49, 4], to: [44, 4.1] },
-    host: { from: -96, x: -47, y: -0.6 },
+    host: { from: [-10, 1.5, -16, 0.72], x: -47, y: -0.6 },
     toastY: 0
   };
   return {
@@ -81,7 +65,7 @@ function layoutOf({ wide, spread: g }: Layout) {
     build: { w: 34, h: 40.1, y: -1.6 + clamp(g / 8) * 1.6, scale: 0.85, rx: 52, rz: -14, gap: 14 + clamp(g / 8) * 2 },
     publish: { x: 0, y: -12 - g * 0.41, h: 23.6, scale: 0.9, bezel: 1.1 },
     phone: { from: [42, 7.2 + g * 0.48], over: [42, 7.2 + g * 0.48], to: [7.75, 7.2 + g * 0.48] },
-    host: { from: -34, x: -10.75, y: 8.8 + g * 0.47 },
+    host: { from: [-4, -11 - g * 0.41, -16, 0.6], x: -10.75, y: 8.8 + g * 0.47 },
     /** Con espacio de sobra, el aviso va entre la laptop y el celular; si no, sobre la laptop. */
     toastY: g > 9 ? 0 : -17.6
   };
@@ -95,6 +79,10 @@ export function sampleFilm(progress: number, layout: Layout) {
   const screenZ = track(p, [0.57, 0], [0.665, build.gap], [0.712, build.gap + 0.8], [0.775, 0]);
   const paint = ramp(p, 0.575, 0.648);
   const float = track(p, [0.565, 4.4], [0.635, layout.wide ? 0.15 : 0.5]);
+  // Astro espera detrás de la laptop y sale por un lado: nunca entra cortado por el borde.
+  const [hostX, hostY, hostZ, hostScale] = place.host.from;
+  const hostOut = ease(p, 0.845, 0.905);
+  const hostNear = ease(p, 0.875, 0.92);
   const phoneOut = ease(p, 0.83, 0.88);
   const phoneIn = layout.wide ? ease(p, 0.88, 0.905) : ease(p, 0.83, 0.905);
 
@@ -141,6 +129,9 @@ export function sampleFilm(progress: number, layout: Layout) {
     },
     pieces,
     plate: {
+      /** Tamaños de diseño: el contenido se maqueta una sola vez y después solo se desplaza. */
+      plan: { w: plan.w, h: plan.h },
+      build: { w: build.w, h: build.h },
       visible: p > 0.385,
       w: track(p, [0.57, plan.w], [0.64, build.w]),
       h: track(p, [0.57, plan.h], [0.64, build.h], [0.765, build.h], [0.83, publish.h]),
@@ -165,7 +156,7 @@ export function sampleFilm(progress: number, layout: Layout) {
       y: mix(mix(phone.from[1], phone.over[1], phoneOut), phone.to[1], phoneIn),
       z: layout.wide ? mix(-12, 6, ease(p, 0.872, 0.9)) : 6
     },
-    host: { visible: p > 0.83, z: layout.wide ? -4 : 3, x: track(p, [0.83, place.host.from], [0.915, place.host.x]), y: place.host.y },
+    host: { visible: p > 0.845, x: mix(hostX, place.host.x, hostOut), y: mix(hostY, place.host.y, hostOut), z: mix(hostZ, layout.wide ? -4 : 3, hostNear), scale: mix(hostScale, 1, hostOut) },
     press: track(p, [0.912, 0], [0.924, 1], [0.936, 0]),
     toastY: place.toastY,
     toast: ease(p, 0.924, 0.947),
@@ -175,11 +166,10 @@ export function sampleFilm(progress: number, layout: Layout) {
 }
 export type Film = ReturnType<typeof sampleFilm>;
 
-/** Posición de cada texto: 1 = espera abajo, 0 = visible, -1 = ya salió por arriba. */
+/** 1 = espera abajo, 0 = se lee, -1 = ya salió. Sin medios tonos: el cambio lo anima CSS. */
 export function sampleCaptions(progress: number) {
   const p = clamp(progress);
-  return CAPTIONS.map(([from, to]) =>
-    p < from + CAPTION_FADE ? 1 - ease(p, from, from + CAPTION_FADE) : -ease(p, to, to + CAPTION_FADE));
+  return CAPTIONS.map(([from, to]) => (p < from ? 1 : p < to ? 0 : -1));
 }
 export const stepAt = (progress: number) => STEP_CHANGES.filter(change => progress >= change).length;
 

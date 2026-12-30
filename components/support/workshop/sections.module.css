@@ -1,0 +1,137 @@
+/* ---------- Común: escena de una pantalla, sobre blanco (taller) o sobre el espacio ---------- */
+.scene { position: relative; height: 100svh; min-height: 40rem; overflow: hidden; }
+/* Son pantallas completas: un enlace las alinea arriba, sin el margen que las demás secciones dejan para el menú. */
+.scene.scene, .services.services { scroll-margin-top: -5.6rem; }
+.frame { position: absolute; inset: 0; container-type: size; --side: max(3rem, calc((100vw - 90rem) / 2 + 3rem)); }
+.lab { background: radial-gradient(ellipse 60% 66% at 66% 54%, #fff 30%, var(--claro) 100%); color: var(--profundo); }
+.space { background: var(--noche); color: #fff; }
+.scene.scene h2, .where.where h2, .copy.copy h3 { font: 600 clamp(2.4rem, min(3.6vw, 7svh), 3.6rem)/1.05 var(--sora); letter-spacing: -.035em; text-wrap: balance; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; border-radius: 4rem; background: var(--principal); padding: 0 1.6rem; color: #fff; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.cta:hover { background: #0a4fd0; }
+.cta svg { width: 1.1rem; height: 1.1rem; }
+.scene :is(a, button):focus-visible, .film :is(a, button):focus-visible, .after a:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; }
+.copy { position: absolute; left: var(--side); top: 50%; width: min(26rem, 28vw); transform: translateY(-60%); }
+.copy > p { margin-top: 1.1rem; font-size: clamp(1.0625rem, 1.4vw, 1.3rem); line-height: 1.45; color: #33488a; text-wrap: pretty; }
+.copy :is(h2, h3) { white-space: nowrap; }
+
+/* ---------- Síntoma ---------- */
+.symptomCopy { position: absolute; left: var(--side); top: 50%; width: min(31rem, 36vw); transform: translateY(-45%); }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1.5rem; }
+.options button { display: flex; align-items: center; gap: .6rem; min-height: 2.9rem; border-radius: .9rem; background: #fff; padding: 0 .9rem; font-size: 1rem; font-weight: 600; text-align: left; box-shadow: inset 0 0 0 1px #c9daf8; transition: background .2s, color .2s; }
+.options svg { flex: none; width: 1.2rem; height: 1.2rem; color: var(--principal); }
+.pills button:hover, .options button:hover { box-shadow: inset 0 0 0 2px var(--principal); }
+.options button[aria-pressed="true"] { background: var(--principal); color: #fff; box-shadow: none; }
+.options button[aria-pressed="true"] svg { color: #fff; }
+.answer { margin-top: 1.4rem; }
+/* El espacio de la respuesta ya está reservado: elegir no mueve los botones. */
+.answer p { min-height: 3.3rem; margin-bottom: 1rem; font-size: 1.125rem; line-height: 1.45; color: #33488a; }
+.answer small { display: block; margin-top: .7rem; font-size: .9375rem; color: #4a609a; }
+
+/* ---------- Película de los cuatro pasos ---------- */
+.film { position: relative; }
+.track { position: relative; height: 420svh; }
+.stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
+.pinned { bottom: auto; height: 100svh; }
+/* El texto se lee completo o no está: nunca se queda a medias al detener el scroll. */
+.caption { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .16s ease-in, transform .16s ease-in; }
+.caption[data-state="before"] { transform: translateY(22px); }
+.caption[data-state="after"] { transform: translateY(-22px); }
+.caption[data-state="on"] { opacity: 1; transform: none; transition: opacity .3s ease-out .12s, transform .4s cubic-bezier(.2, .8, .3, 1) .12s; }
+.steps { position: absolute; left: calc(var(--side) - 1.1rem); bottom: 1.1rem; display: flex; gap: clamp(.8rem, 1.5vw, 1.6rem); border-radius: 99px; background: rgba(255, 255, 255, .88); padding: 0 1.1rem; }
+.steps button { min-height: 2.75rem; border-bottom: 2px solid transparent; font-size: 1rem; font-weight: 600; white-space: nowrap; color: #33488a; transition: color .2s, border-color .2s; }
+.steps button:hover { color: var(--principal); }
+.steps button[aria-current] { border-color: var(--principal); color: var(--principal); }
+/* Empieza más abajo para no encimarse con "Hablemos", que se oculta al entrar la escena. */
+.skip { position: absolute; inset: 45svh 0 0; z-index: 3; pointer-events: none; }
+.skip a { position: sticky; top: calc(100svh - 4.1rem); float: right; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; margin-right: 3rem; border: 1px solid #a9bbe0; border-radius: 99px; background: rgba(255, 255, 255, .92); padding: 0 1.05rem; color: var(--profundo); font-size: .9375rem; font-weight: 600; pointer-events: auto; }
+.skip a:hover { border-color: var(--principal); color: var(--principal); }
+.skip svg { width: 1rem; height: 1rem; }
+.watcher { position: absolute; left: 41%; bottom: 12%; width: min(15cqw, 24cqh); transform: translateX(-50%); }
+.watcherAstro { position: relative; width: 100%; height: auto; }
+/* Sombra de contacto: oscura junto a las botas y larga hacia la laptop. */
+.watcher i { position: absolute; left: -8%; bottom: -6%; width: 125%; height: 15%; background: radial-gradient(closest-side, rgba(10, 30, 80, .42), rgba(10, 42, 107, .16) 55%, transparent); }
+
+/* ---------- Servicios ---------- */
+.services { background: var(--claro); color: var(--profundo); }
+.mirror { background: radial-gradient(ellipse 60% 66% at 32% 54%, #fff 30%, var(--claro) 100%); }
+.frame .serviceLaptop { left: 31%; }
+.serviceCopy { position: absolute; right: var(--side); top: 50%; width: min(34rem, 38vw); transform: translateY(-46%); }
+.pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.pills button { min-height: 2.75rem; border-radius: 99px; background: #fff; padding: 0 1.05rem; font-weight: 600; box-shadow: inset 0 0 0 1px #c9daf8; transition: background .2s, color .2s; }
+.pills button[aria-pressed="true"] { background: var(--principal); color: #fff; box-shadow: none; }
+.serviceDetail { min-height: 14.5rem; padding: 1.6rem 0 1.4rem; }
+.serviceDetail.serviceDetail h3 { font: 600 1.6rem/1.2 var(--sora); letter-spacing: -.02em; }
+.serviceDetail > p { margin-top: .4rem; font-size: 1.125rem; line-height: 1.45; color: #33488a; }
+.serviceDetail ul { display: grid; gap: .6rem; margin-top: 1rem; }
+.serviceDetail li { display: flex; align-items: flex-start; gap: .65rem; font-size: 1.0625rem; line-height: 1.4; }
+.serviceDetail li svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .1rem; border-radius: 50%; background: var(--principal); padding: .25rem; color: #fff; stroke-width: 4; }
+.after { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem 4rem; padding: 1rem max(3rem, calc((100vw - 84rem) / 2)) 6rem; }
+.after.after h3 { font: 600 1.5rem/1.2 var(--sora); letter-spacing: -.02em; }
+.backup { display: flex; gap: 1.1rem; }
+.backup > svg { flex: none; width: 2rem; height: 2rem; color: var(--principal); }
+.backup p { margin-top: .6rem; line-height: 1.5; color: #33488a; }
+.backup a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; color: var(--principal); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+.devices ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+.devices li { display: flex; flex-direction: column; gap: .4rem; border-top: 2px solid var(--principal); padding-top: 1rem; }
+.devices li svg { width: 1.8rem; height: 1.8rem; color: var(--principal); }
+.devices strong { font-size: 1.0625rem; }
+.devices span { font-size: .9375rem; line-height: 1.45; color: #33488a; }
+.fine { grid-column: 1 / -1; border-top: 1px solid #c9daf8; padding-top: 1.25rem; font-size: .9375rem; line-height: 1.5; color: #4a609a; }
+
+/* ---------- Donde lo necesites ---------- */
+.where { padding: 8rem max(3rem, calc((100vw - 84rem) / 2)) 6rem; background: linear-gradient(#fff, var(--claro)); overflow: hidden; }
+.where.where { scroll-margin-top: -4rem; }
+@media (min-width: 1100px) and (min-height: 821px) { .where h2 { margin-bottom: 2.75rem; } }
+@media (min-width: 1100px) and (max-height: 820px) { .where { padding-top: 6.5rem; padding-bottom: 4rem; } }
+
+@media (max-width: 1099px) {
+  .lab { background: radial-gradient(ellipse 90% 50% at 50% 56%, #fff 30%, var(--claro) 100%); }
+  .frame { --side: 1.25rem; }
+  .copy { right: var(--side); top: 6rem; width: auto; transform: none; text-align: center; }
+  .scene.scene h2, .where.where h2, .copy.copy h3 { font-size: clamp(1.75rem, 6vw, 2.75rem); }
+  .copy > p { max-width: 30rem; margin: .4rem auto 0; text-wrap: balance; }
+
+  /* En celular la laptop va arriba y las opciones justo debajo: la respuesta se ve sin desplazarse. */
+  .symptomCopy { inset: 6rem var(--side) auto; display: flex; flex-direction: column; width: auto; height: calc(100cqh - 7rem); transform: none; }
+  .symptomCopy h2 { text-align: center; }
+  .options { gap: .4rem; margin-top: auto; }
+  .options button { min-height: 2.75rem; gap: .45rem; padding: 0 .65rem; font-size: .9375rem; line-height: 1.2; }
+  .answer { margin-top: .8rem; text-align: center; }
+  .answer p { min-height: 4.2rem; margin-bottom: .6rem; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+  .answer .cta { width: 100%; max-width: 24rem; }
+  .answer small { margin-top: .4rem; }
+  .frame .symptomLaptop { top: calc(9rem + (100cqh - 33rem) * .68); font-size: min(2.4cqw, (100cqh - 33rem) / 35, 13px); }
+
+  .track { height: 250svh; }
+  .steps { left: 0; right: 0; bottom: .4rem; width: max-content; max-width: 100%; margin: 0 auto; gap: .75rem; padding: 0 .75rem; }
+  .steps button { font-size: .8125rem; }
+  .skip a { display: none; }
+  .watcher { left: 85%; bottom: 12.5%; width: min(24cqw, 16cqh); }
+
+  .mirror { background: radial-gradient(ellipse 90% 50% at 50% 34%, #fff 30%, var(--claro) 100%); }
+  .serviceCopy { inset: 6rem var(--side) auto; display: flex; flex-direction: column; align-items: center; width: auto; height: calc(100cqh - 7rem); transform: none; }
+  .scene.scene .serviceCopy h2 { font-size: clamp(1.2rem, 6.3vw, 2.75rem); white-space: nowrap; }
+  .pills { justify-content: center; gap: .4rem; margin-top: auto; }
+  .pills button { padding: 0 .85rem; font-size: .9375rem; }
+  .serviceDetail { width: 100%; max-width: 26rem; min-height: 13.6rem; padding: .9rem 0 .7rem; }
+  .serviceDetail.serviceDetail h3 { font-size: 1.25rem; }
+  .serviceDetail > p { margin-top: .15rem; font-size: 1rem; }
+  .serviceDetail ul { gap: .3rem; margin-top: .55rem; }
+  .serviceDetail li { gap: .5rem; font-size: .9375rem; line-height: 1.35; }
+  .serviceDetail li svg { width: 1.1rem; height: 1.1rem; padding: .2rem; }
+  .serviceCopy .cta { width: 100%; max-width: 24rem; }
+  .frame .serviceLaptop { left: 50%; top: calc(9rem + (100cqh - var(--copy)) * .64); font-size: min(2.4cqw, (100cqh - var(--copy)) / 35, 13px); }
+  .services { --copy: 35.5rem; }
+  .after { grid-template-columns: 1fr; gap: 1.75rem; padding: 1rem 1.25rem 2.5rem; }
+  .devices ul { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .8rem 2rem; margin-top: .9rem; }
+  .devices li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0 .8rem; border-top: 1px solid #c9daf8; padding-top: .7rem; }
+  .devices li svg { grid-row: 1 / 3; width: 1.6rem; height: 1.6rem; margin-top: .15rem; }
+
+  .where { padding: 6.5rem 1.25rem 2rem; }
+  .where h2 { margin-bottom: 1.25rem; }
+}
+/* Celular bajito: la frase sobra y la laptop gana espacio. */
+@media (max-width: 1099px) and (max-height: 760px) { .services { --copy: 32.6rem; } .serviceDetail { min-height: 11rem; } .serviceDetail > p { display: none; } }
+@media (min-width: 1100px) and (max-width: 1339px) { .answer p { min-height: 4.9rem; } .serviceDetail { min-height: 17rem; } }
+@media (min-width: 640px) and (max-width: 1099px) { .track { height: 320svh; } .frame .serviceLaptop { top: calc(11rem + (100cqh - var(--copy)) * .6); font-size: min(2.4cqw, (100cqh - var(--copy)) / 40, 13px); } }
+@media (prefers-reduced-motion: reduce) { .track { display: none; } }

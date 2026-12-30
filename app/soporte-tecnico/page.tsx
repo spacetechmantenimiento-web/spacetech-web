@@ -3,18 +3,15 @@ import { Navbar } from "@/components/home/navbar";
 import { Footer } from "@/components/home/footer";
 import { WhatsAppFloat } from "@/components/home/whatsapp-float";
 import { SupportMotion } from "@/components/support/support-motion";
-import { SupportHero } from "@/components/support/support-hero";
-import { ProblemsSection } from "@/components/support/problems-section";
-import { DiagnosticSequence } from "@/components/support/diagnostic-sequence";
-import { SupportServices } from "@/components/support/support-services";
-import { CustomPcSection } from "@/components/support/custom-pc-section";
-import { SupportProcess } from "@/components/support/support-process";
-import { HomeServiceSection } from "@/components/support/home-service-section";
-import { BusinessSupport } from "@/components/support/business-support";
-import { SupportFAQ } from "@/components/support/support-faq";
-import { SupportFinalCTA } from "@/components/support/support-final-cta";
-import { supportNavigation } from "@/components/support/support-data";
-import { getSupportPhotos } from "@/components/support/support-media";
+import { Closing } from "@/components/support/workshop/closing";
+import { Hero } from "@/components/support/workshop/hero";
+import { PcFilm } from "@/components/support/workshop/pc-film";
+import { Questions } from "@/components/support/workshop/questions";
+import { RepairFilm } from "@/components/support/workshop/repair-film";
+import { Services } from "@/components/support/workshop/services";
+import { Symptom } from "@/components/support/workshop/symptom";
+import { Where } from "@/components/support/workshop/where";
+import { diagnosticUrl, supportNavigation } from "@/components/support/support-data";
 import styles from "@/components/support/support.module.css";
 
 const title = "Soporte Técnico y Reparación de Computadoras en CDMX | SpaceTech";
@@ -51,23 +48,20 @@ const serviceSchema = {
 };
 
 export default function SupportPage() {
-  const photos = getSupportPhotos();
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }} />
     <SupportMotion className={`premium-site ${styles.page}`}>
       <a className="skip-link" href="#contenido-soporte">Saltar al contenido principal</a>
-      <Navbar items={supportNavigation} homeHref="/" />
+      <Navbar items={supportNavigation} homeHref="/" back="Inicio" cta={{ label: "Solicitar diagnóstico", href: diagnosticUrl }} />
       <main id="contenido-soporte">
-        <SupportHero />
-        <ProblemsSection />
-        <DiagnosticSequence />
-        <SupportServices />
-        <CustomPcSection />
-        <SupportProcess />
-        <HomeServiceSection photo={photos.diagnostic} />
-        <BusinessSupport />
-        <SupportFAQ />
-        <SupportFinalCTA />
+        <Hero />
+        <Symptom />
+        <RepairFilm />
+        <Services />
+        <PcFilm />
+        <Where />
+        <Questions />
+        <Closing />
       </main>
       <Footer homeHref="/" />
       <WhatsAppFloat />

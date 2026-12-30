@@ -1,0 +1,28 @@
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; background: radial-gradient(ellipse at 50% 35%, #1b57c9, #0a2a6b 55%, #06163c); color: #fff; font-family: var(--sora); line-height: 1.1; }
+.screen strong { font-size: 3.6em; font-weight: 600; letter-spacing: -.02em; }
+.screen small { font: 500 1.9em/1 Inter, system-ui, sans-serif; color: #c9d8f8; }
+.screen[data-screen="apagada"] { background: radial-gradient(ellipse at 30% 10%, #1c2338, #0a0d16 62%); }
+.screen[data-screen="mensaje"] { padding: 0 4em 9em; background: radial-gradient(ellipse at 50% 35%, #22458f, #0a1c48 60%); text-align: center; animation: change .35s ease-out; }
+.badge { display: grid; width: 11em; height: 11em; place-items: center; border-radius: 50%; background: #fff; color: var(--principal); box-shadow: 0 0 0 1em rgba(255, 255, 255, .14); }
+.badge svg { width: 6.4em; height: 6.4em; stroke-width: 2.4; }
+.screen:is([data-screen="propuesta"], [data-screen="lista"], [data-screen="diagnostico"]) { align-items: stretch; background: #fff; color: var(--profundo); }
+.screen[data-screen="lista"] { animation: change .35s ease-out; }
+.sheet { height: 100%; padding: 3em 4em; }
+.sheet p { display: flex; align-items: baseline; justify-content: space-between; }
+.sheet p span { font: 500 1.9em/1 Inter, system-ui, sans-serif; color: #4a609a; }
+.sheet ul { display: grid; gap: 1.1em; margin: 1.8em 0 2em; }
+.sheet li { display: flex; align-items: center; gap: .6em; font: 500 2.6em/1.1 Inter, system-ui, sans-serif; }
+.sheet li svg { flex: none; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--principal); padding: .22em; color: #fff; stroke-width: 4; }
+.sheet > b { display: inline-block; border-radius: 2em; background: var(--principal); padding: .55em 1.2em; color: #fff; font-size: 2.3em; font-weight: 600; }
+@media (max-width: 1099px) { .screen[data-screen="diagnostico"] .sheet { padding: 2.4em 2.4em; } .screen[data-screen="diagnostico"] strong { font-size: 3.9em; } .screen[data-screen="diagnostico"] .sheet p span { position: absolute; right: 1em; bottom: .7em; font-size: 3.7em; } .screen[data-screen="diagnostico"] ul { margin: .5em 0 4.6em; } .screen[data-screen="diagnostico"] li { padding: .25em .5em; font-size: 3.8em; } .screen[data-screen="mensaje"] { gap: 1em; padding-bottom: 13em; } .screen[data-screen="mensaje"] .badge { width: 9.6em; height: 9.6em; } }
+/* Portada: cuatro revisiones, y la que necesita atención resalta. */
+.screen[data-screen="diagnostico"] .sheet { display: flex; flex-direction: column; padding: 2.6em 3.4em; }
+.screen[data-screen="diagnostico"] .sheet p { align-items: center; }
+.screen[data-screen="diagnostico"] strong { font-size: 3.3em; white-space: nowrap; }
+.screen[data-screen="diagnostico"] .sheet p span { font-size: 2.1em; }
+.screen[data-screen="diagnostico"] ul { flex: 1; align-content: space-evenly; gap: 0; margin: .8em 0 3em; }
+.screen[data-screen="diagnostico"] li { border-radius: .5em; padding: .42em .6em; font-size: 2.9em; }
+.screen[data-screen="diagnostico"] li em { margin-left: auto; font-style: normal; }
+.screen[data-screen="diagnostico"] li[data-look="true"] { background: #e4eeff; color: #0a4fd0; font-weight: 700; box-shadow: inset 0 0 0 .08em var(--principal); }
+@keyframes change { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none !important; } }

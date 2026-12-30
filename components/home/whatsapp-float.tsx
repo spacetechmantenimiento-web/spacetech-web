@@ -8,11 +8,15 @@ export function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // En la portada espera a que termine la escena protagonista: ahí ya hay un botón de WhatsApp.
+    // Espera a que termine la portada y se esconde mientras haya una escena fija: ahí ya hay un botón.
     const launch = document.querySelector<HTMLElement>("[data-launch]");
-    const update = () => setVisible(launch
-      ? launch.getBoundingClientRect().bottom < window.innerHeight * 0.6
-      : window.scrollY > window.innerHeight * 0.62);
+    const scenes = document.querySelectorAll<HTMLElement>("[data-fixed-scene]");
+    const update = () => {
+      const height = window.innerHeight;
+      const started = launch ? launch.getBoundingClientRect().bottom < height * 0.6 : window.scrollY > height * 0.62;
+      const covered = Array.from(scenes, scene => scene.getBoundingClientRect()).some(({ top, bottom }) => top < height * 0.7 && bottom > height * 0.6);
+      setVisible(started && !covered);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);

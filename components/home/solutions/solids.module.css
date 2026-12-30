@@ -1,0 +1,17 @@
+.box, .slab { position: absolute; transform-style: preserve-3d; }
+/* El origen de la caja es el centro de su base. */
+.box { left: 0; top: 0; width: 0; height: 0; }
+.front, .right, .top, .bevelLeft, .bevelRight { position: absolute; display: block; backface-visibility: hidden; }
+.front { left: calc(var(--w) / -2 + var(--c)); top: calc(var(--h) * -1); width: calc(var(--w) - var(--c) * 2); height: var(--h); background: var(--front); transform: translateZ(calc(var(--d) / 2)); }
+.right { left: calc(var(--d) / -2 + var(--c)); top: calc(var(--h) * -1); width: calc(var(--d) - var(--c) * 2); height: var(--h); background: var(--side); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.top { left: calc(var(--w) / -2); top: calc(var(--h) * -1 - var(--d) / 2); width: var(--w); height: var(--d); background: var(--lid); transform: rotateX(90deg); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.bevelLeft, .bevelRight { top: calc(var(--h) * -1); left: calc(var(--c) * -.72); width: calc(var(--c) * 1.44); height: var(--h); background: var(--bevel); }
+.bevelRight { transform: translate3d(calc(var(--w) / 2 - var(--c) / 2), 0, calc(var(--d) / 2 - var(--c) / 2)) rotateY(45deg); }
+.bevelLeft { transform: translate3d(calc(var(--w) / -2 + var(--c) / 2), 0, calc(var(--d) / 2 - var(--c) / 2)) rotateY(-45deg); }
+
+.slab { left: calc(var(--w) / -2); top: calc(var(--h) * -1); width: var(--w); height: var(--h); border-radius: var(--r); }
+.slice { position: absolute; inset: 0; backface-visibility: hidden; border-radius: inherit; background: var(--edge); }
+
+.roll { display: inline-block; overflow: hidden; height: 1.2em; line-height: 1.2; vertical-align: bottom; }
+.roll > span { display: block; }
+.roll b { display: block; font-weight: inherit; }

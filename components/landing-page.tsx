@@ -6,7 +6,7 @@ import { Location } from "@/components/home/location";
 import { MotionProvider } from "@/components/home/motion-provider";
 import { Navbar } from "@/components/home/navbar";
 import { ProjectsSection } from "@/components/home/projects-section";
-import { Services } from "@/components/home/services";
+import { Solutions } from "@/components/home/solutions/solutions";
 import { SupportSection } from "@/components/home/support-section";
 import { WhatsAppFloat } from "@/components/home/whatsapp-float";
 
@@ -19,7 +19,7 @@ export function LandingPage() {
         <Navbar />
         <main id="contenido-principal">
           <Launch />
-          <Services />
+          <Solutions />
           <ProjectsSection />
           <SupportSection />
           <BusinessSolutions />

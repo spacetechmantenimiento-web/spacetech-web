@@ -1,17 +1,8 @@
 // Pieza protagonista: comprueba que la película sea una toma continua, reversible y que el cruce cubra la pantalla.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import vm from "node:vm";
-import ts from "typescript";
+import { load } from "./load-ts.mjs";
 
-function load(file) {
-  const { outputText } = ts.transpileModule(fs.readFileSync(file, "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
-  });
-  const loaded = { exports: {} };
-  vm.runInThisContext(`(function(module,exports){${outputText}\n})`, { filename: file })(loaded, loaded.exports);
-  return loaded.exports;
-}
 const film = load("components/home/film/choreography.ts");
 const { sampleFilm, sampleCaptions, sceneAt, stepAt, crossingOf, INSIDE, HOLDS, VISOR, ASTRO_ZOOM, pieceIds } = film;
 const { visorShape } = load("components/home/film/visor-shape.ts");
@@ -48,6 +39,9 @@ for (const layout of layouts) {
   assert.equal(design.paint, 0);
   assert.equal(design.draw, 1);
   assert.equal(publish.rig.rx + publish.rig.rz, 0, "La laptop queda de frente");
+  // Astro nace detrás de la laptop, no en el borde de la pantalla.
+  const born = Array.from({ length: SAMPLES }, (_, index) => sampleFilm(index / SAMPLES, layout)).find(pose => pose.host.visible);
+  assert.ok(Math.abs(born.host.x) < 12 && born.host.z < -10 && born.host.scale < 0.8, "Astro aparece oculto tras la laptop");
   assert.ok(publish.toast === 1 && publish.sold === 1 && publish.host.visible && publish.phone.visible);
 }
 
@@ -72,7 +66,9 @@ assert.ok(VISOR.rx > 0.27 && VISOR.rx < 0.3);
 
 // 4. Los cuatro pasos se leen de uno en uno y el nombre resaltado corresponde.
 for (let index = 0; index <= SAMPLES; index++) {
-  assert.ok(sampleCaptions(index / SAMPLES).filter(value => Math.abs(value) < 1).length <= 1, "Nunca se enciman dos textos");
+  const values = sampleCaptions(index / SAMPLES);
+  assert.ok(values.every(value => [-1, 0, 1].includes(value)), "Un título se lee completo o no está");
+  assert.ok(values.filter(value => value === 0).length <= 1, "Nunca se enciman dos textos");
 }
 HOLDS.forEach((p, index) => {
   assert.equal(Math.abs(sampleCaptions(p)[index]), 0, `El paso ${index + 1} es legible`);

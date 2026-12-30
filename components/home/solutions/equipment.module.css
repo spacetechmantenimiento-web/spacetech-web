@@ -1,0 +1,103 @@
+/* Las medidas --mw, --mh y --lift coinciden con choreography.ts. */
+.part, .footPlane, .floating { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.type { color: var(--profundo); font-family: Inter, system-ui, sans-serif; line-height: 1.2; text-align: left; }
+
+/* ---------- Monitor ---------- */
+.footPlane { transform: rotateX(90deg); }
+.foot { --w: 24em; --h: 14em; --r: 3em; --edge: #9fb2d6; top: -7em; transform: translateZ(1.3em); }
+.foot b { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, #fff, #cdd9ee); }
+.neck { --w: 8em; --h: calc(var(--lift) + 10em); --d: 2.4em; --c: .5em; --front: linear-gradient(#8296be, #dfe8f7 70%); --side: #8c9fc6; --lid: #fff; --bevel: #f3f7fe; transform: translateZ(-3.6em); }
+.case { --w: var(--mw); --h: var(--mh); --r: 2.4em; --edge: #b9c8e4; }
+.bezel { backface-visibility: hidden; position: absolute; inset: 0; border-radius: inherit; background: #0a1430; padding: 1.3em; box-shadow: inset 0 0 0 .14em #5a6c98; }
+.screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 1.3em; background: var(--claro); }
+.floating { left: calc(var(--mw) / -2 + 1.3em); top: calc(var(--mh) * -1 + 1.3em); width: calc(var(--mw) - 2.6em); height: calc(var(--mh) - 2.6em); }
+
+/* ---------- Computadora ---------- */
+/* La torre de "Tu PC" en pequeño: el tamaño de letra la escala completa. */
+.tower { position: absolute; left: 0; top: 0; font-size: .52em; transform-style: preserve-3d; }
+
+/* ---------- Impresora y ticket ---------- */
+.printerBody { --w: 19em; --h: 11.5em; --d: 17em; --c: 1.4em; --front: linear-gradient(#143a8c, #0a2a6b); --side: linear-gradient(90deg, #0a2458, #071a45); --lid: linear-gradient(#2a55b4, #1c459f); --bevel: linear-gradient(90deg, #2a55b4, #0e2f74); }
+.printerLine { position: absolute; left: 0; right: 0; top: 3.1em; height: .28em; background: #061a45; }
+.printerLed { position: absolute; right: 1.2em; bottom: 1.6em; width: 3em; height: .8em; border-radius: 1em; background: #7eb0ff; box-shadow: 0 0 1em #4d8dff; }
+.slot { position: absolute; left: 1.3em; right: 1.3em; top: 7em; height: 1.9em; border-radius: .5em; background: #04112f; }
+.paper { position: absolute; left: -8em; bottom: 11.2em; width: 16em; overflow: hidden; transform: translateZ(.5em) rotateX(7deg); transform-origin: 50% 100%; }
+.ticket { position: relative; padding: 2em 1.2em 1.6em; background: linear-gradient(180deg, #d9e3f5, #fff 14%, #fff 80%, #d5dff2); color: var(--profundo); clip-path: polygon(0 .7em, 5% 0, 10% .7em, 15% 0, 20% .7em, 25% 0, 30% .7em, 35% 0, 40% .7em, 45% 0, 50% .7em, 55% 0, 60% .7em, 65% 0, 70% .7em, 75% 0, 80% .7em, 85% 0, 90% .7em, 95% 0, 100% .7em, 100% 100%, 0 100%); }
+.ticket h4 { font: 600 1.9em/1.1 var(--sora); text-align: center; }
+.sale { margin-top: .2em; font-size: 1.65em; text-align: center; color: #33488a; }
+.ticket ul { margin: .9em 0 .7em; border-block: .13em dashed #8fa5d2; padding: .7em 0; }
+.ticket li, .sum { display: flex; justify-content: space-between; gap: .5em; font-size: 1.65em; line-height: 1.5; white-space: nowrap; }
+.sum { font-weight: 700; }
+.thanks { margin-top: .7em; font-size: 1.65em; line-height: 1.25; text-align: center; }
+.ticket em { display: block; margin-top: .5em; font-size: 1.65em; font-style: normal; font-weight: 600; text-align: center; color: var(--principal); }
+
+/* ---------- Software de punto de venta ---------- */
+.pos { display: flex; flex-direction: column; height: 100%; }
+.pos header { display: flex; flex: none; align-items: center; gap: 1.5em; height: 6em; padding: 0 2em; background: var(--profundo); color: #fff; }
+.pos header strong { font: 600 2.4em/1 var(--sora); }
+.pos header > span { flex: 1; white-space: nowrap; font-size: 1.8em; color: #c9d8f8; }
+.pos header em { font-size: 1.75em; font-style: normal; color: #c9d8f8; }
+.pos header > b { display: flex; align-items: center; gap: .3em; white-space: nowrap; border-radius: 2em; background: var(--principal); padding: .45em .95em; font-size: 1.8em; font-weight: 600; }
+.pos h5 { font: 600 2.1em/1 var(--sora); }
+.posBody { display: grid; flex: 1; grid-template-columns: 1.5fr 1fr; gap: 1.5em; padding: 1.5em; }
+.catalog, .cart { display: flex; flex-direction: column; border-radius: 1.4em; background: #fff; padding: 1.6em; box-shadow: 0 .8em 1.6em -.6em rgba(10, 42, 107, .18); }
+.products { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: 1em; margin: 1.4em 0 1.2em; }
+.products p { display: grid; align-content: center; justify-items: center; gap: .5em; border-radius: 1.2em; background: var(--claro); }
+.products svg { width: 5.4em; height: 5.4em; }
+.products p > span { font-size: 1.75em; }
+.products strong { font: 600 3em/1 var(--sora); }
+.last { display: flex; align-items: center; gap: .9em; border-radius: 1em; background: #e2ebfe; padding: 1em 1.2em; }
+.last > i { width: 1em; height: 1em; border-radius: 50%; background: var(--principal); }
+.last > span { flex: 1; font-size: 1.7em; font-weight: 600; white-space: nowrap; }
+.cart p { display: flex; justify-content: space-between; border-bottom: 1px solid #dbe5f7; padding: .75em 0; font-size: 1.8em; white-space: nowrap; }
+.cart h5 { margin-bottom: .4em; }
+.cart .cartTotal { border: 0; font-weight: 700; }
+.off { position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse at 30% 10%, #22356b, #0a1430 60%); }
+.charge { display: block; width: 100%; margin-top: auto; cursor: pointer; border-radius: 1em; background: var(--principal); padding: .8em; color: #fff; font: 600 2.2em/1 var(--sora); text-align: center; box-shadow: 0 .5em 1em -.3em rgba(13, 99, 246, .6); }
+
+@media (min-width: 1100px) and (max-height: 820px), (min-width: 1100px) and (max-width: 1339px) {
+  .thanks, .pos header > span { display: none; }
+  .pos header strong { flex: 1; }
+  .paper { left: -8.4em; width: 16.8em; }
+  .ticket li, .sum, .sale, .ticket em { font-size: 2em; }
+  .ticket li span, .ticket .sum span { letter-spacing: -.02em; }
+  .pos header em, .pos header > b, .products p > span, .last > span, .cart p { font-size: 2.06em; }
+  .cart p { padding: .55em 0; }
+}
+
+/* ---------- Celular y tableta ---------- */
+@media (max-width: 1099px) {
+  .foot { --w: 14em; --h: 9em; --r: 2em; top: -4.5em; }
+  .neck { --w: 5em; --h: calc(var(--lift) + 6em); --d: 1.6em; }
+  .case { --r: 1.8em; }
+  .bezel { padding: .9em; }
+  .screen { border-radius: 1em; }
+  .floating { left: calc(var(--mw) / -2 + .9em); top: calc(var(--mh) * -1 + .9em); width: calc(var(--mw) - 1.8em); height: calc(var(--mh) - 1.8em); }
+
+  .pos header { height: 4.4em; justify-content: space-between; padding: 0 1.2em; }
+  .pos header strong { font-size: 1.8em; }
+  .pos header em { font-size: 1.5em; }
+  .pos header > span, .pos header > b, .cart > div, .pos h5 { display: none; }
+  .posBody { grid-template-columns: 1fr 10.5em; gap: .8em; padding: .8em; }
+  .catalog { padding: .8em; }
+  .cart { padding: 0; background: none; box-shadow: none; }
+  .charge { height: 100%; border-radius: .8em; padding: 0; font-size: 1.7em; }
+  .products { gap: .7em; margin: 0 0 .8em; }
+  .products p { gap: .25em; }
+  .products svg { width: 3.4em; height: 3.4em; }
+  .products p > span { font-size: 1.5em; }
+  .products strong { font-size: 2.1em; }
+  .last { padding: .6em .9em; }
+  .last > span { font-size: 1.5em; }
+
+  .tower { font-size: .3em; }
+  .printerBody { --w: 17em; --h: 7.5em; --d: 12em; --c: 1em; }
+  .slot { top: 5em; height: 1.4em; }
+  .printerLine { top: 2em; }
+  .paper { bottom: 7.3em; left: -6.9em; width: 13.8em; }
+  .ticket { padding: 1.6em 1em 1em; }
+  .ticket ul { margin: .5em 0 .4em; padding: .4em 0; }
+  .ticket li, .sum { font-size: 1.5em; line-height: 1.35; }
+  .ticket em { font-size: 1.5em; }
+  .sale, .thanks { display: none; }
+}

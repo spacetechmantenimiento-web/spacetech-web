@@ -25,7 +25,7 @@ export function collectFilm(root: ParentNode) {
   const parts = (scope: ParentNode | null | undefined, name: string) => Array.from(scope?.querySelectorAll<HTMLElement>(`[data-part="${name}"]`) ?? []);
   const plate = one("plate"), cylinders = one("cylinders"), blueprint = one("blueprint");
   return {
-    object: one("object"), world: one("world"), rig: one("rig"), plate, cylinders, blueprint,
+    object: one("object"), planBody: one("planBody"), planLabel: one("planLabel"), buildBody: one("buildBody"), world: one("world"), rig: one("rig"), plate, cylinders, blueprint,
     layers: (["screen", "flow", "data"] as const).map(name => ({ name, element: one(name), edges: parts(one(name), "edge") })),
     rings: parts(cylinders, "ring"), open: parts(plate, "open"), lines: Array.from(blueprint?.querySelectorAll<SVGElement>("path") ?? []),
     rolls: parts(root, "roll"), lid: one("lid"), deck: one("deck"), phone: one("phone"), host: one("host"), toast: one("toast"),
@@ -42,7 +42,7 @@ export function measureLayout(object: HTMLElement, height: number): Layout & { u
   const wide = window.matchMedia("(min-width: 1100px)").matches;
   const unit = parseFloat(getComputedStyle(object).fontSize);
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  return { wide, unit, anchor: object.offsetTop, spread: wide ? 0 : Math.min(14, Math.max(0, (height - 13.9 * rem) / unit - 47)) };
+  return { wide, unit, anchor: object.offsetTop, spread: wide ? 0 : Math.min(14, Math.max(0, (height - 14.6 * rem) / unit - 47)) };
 }
 
 const show = (visible: boolean) => (visible ? "visible" : "hidden");
@@ -54,7 +54,7 @@ function wipe(write: Writer, element: HTMLElement | null | undefined, amount: nu
 }
 
 /**
- * Coloca cada parte  del objeto en el avance `p`. Cada valor se escribe en el elemento que lo usa: con
+ * Coloca cada parte del objeto en el avance `p`. Cada valor se escribe en el elemento que lo usa: con
  * variables CSS heredadas el navegador revisaría toda la pieza en cada cuadro.
  */
 export function applyFilm(write: Writer, film: FilmElements, p: number, layout: Layout, tilt = { x: 0, y: 0 }): Film {
@@ -83,14 +83,17 @@ export function applyFilm(write: Writer, film: FilmElements, p: number, layout: 
   write(film.plate, "transform", move(plate.x, plate.y, plate.z));
   write(film.plate, "visibility", show(plate.visible));
   for (const { name, element, edges } of film.layers) {
-    write(element, "transform", `translateZ(${em(layers[name])})`);
-    write(element, "left", em(plate.w / -2));
-    write(element, "top", em(plate.h / -2));
+    // Se centra con transform y no con left/top: así el navegador no lo cuenta como salto de diseño (CLS).
+    write(element, "transform", move(plate.w / -2, plate.h / -2, layers[name]));
     write(element, "width", em(plate.w));
     write(element, "height", em(plate.h));
     edges.forEach((edge, index) => write(edge, "transform", `translateZ(${em((index + 1) * -plate.thick)})`));
   }
   film.open.forEach(part => write(part, "visibility", show(plate.open)));
+  const shift = (size: { w: number; h: number }, share: number) => `translate(${em((plate.w - size.w) * share)},${em((plate.h - size.h) * share)})`;
+  write(film.planBody, "transform", shift(plate.plan, 0.5));
+  write(film.planLabel, "transform", shift(plate.plan, 0.5));
+  write(film.buildBody, "transform", `translate(${em((plate.w - plate.build.w) / 2)},${em(plate.h - plate.build.h)})`);
   write(film.cylinders, "visibility", show(plate.open));
   write(film.cylinders, "transform", `translateZ(${em(layers.data)})`);
   const tall = Math.min(1, Math.max(0, (-layers.data - 2) / 9));
@@ -118,7 +121,7 @@ export function applyFilm(write: Writer, film: FilmElements, p: number, layout: 
   write(film.phone, "transform", move(phone.x, phone.y, phone.z));
   write(film.phone, "visibility", show(phone.visible));
   write(film.phone, "--press", pose.press);
-  write(film.host, "transform", move(host.x, host.y, host.z));
+  write(film.host, "transform", `${move(host.x, host.y, host.z)} scale(${host.scale.toFixed(4)})`);
   write(film.host, "visibility", show(host.visible));
   write(film.toast, "--on", pose.toast);
   write(film.toast, "--y", em(pose.toastY));

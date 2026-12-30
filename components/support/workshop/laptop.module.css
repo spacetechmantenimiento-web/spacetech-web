@@ -1,0 +1,50 @@
+/* Las posiciones las pone poses.ts; aquí solo están el volumen y el material. 1em = 10 unidades del dibujo. */
+.part, .sheet { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.part { transform: var(--wide); }
+@media (max-width: 1099px) { .part { transform: var(--tall); } }
+/* Entre una pose y otra se mueve solo con CSS. Las piezas aparecen cuando el teclado ya subió y se esconden antes de que baje. */
+.part[data-live] { transition: transform .75s cubic-bezier(.3, .85, .3, 1), visibility 0s .1s; }
+.part[data-live][data-hide="true"] { visibility: hidden; transition-delay: 0s, .32s; }
+.part[data-live] > .sheet > :is(.face, .slice) { transition: opacity .3s; }
+.part[data-hide="true"]:not([data-live]) { visibility: hidden; }
+.part[data-away="true"] > .sheet > :is(.face, .slice) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .part, .part[data-live], .part[data-live] > .sheet > :is(.face, .slice) { transition: none; } }
+.sheet { left: calc(var(--w) / -2); width: var(--w); height: var(--d); border-radius: var(--r); }
+.flat { top: calc(var(--d) / -2); transform: rotateX(90deg); }
+.upright { top: calc(var(--d) * -1); }
+.slice, .face { position: absolute; inset: 0; border-radius: inherit; }
+.slice { background: var(--edge); }
+.face { overflow: hidden; background: var(--fill); box-shadow: inset 0 0 0 .14em var(--rim, transparent); }
+.face > svg { display: block; width: 100%; height: 100%; }
+
+/* Aluminio: la primera rebanada es el filo que atrapa la luz; la de abajo, la sombra del canto. */
+.sheet:is([data-tone="tray"], [data-tone="deck"], [data-tone="lid"]) > .slice { background: linear-gradient(90deg, #cfd4db, #f3f5f7 30%, #c3c9d2); }
+.sheet:is([data-tone="tray"], [data-tone="deck"], [data-tone="lid"]) > .slice:nth-child(2) { background: linear-gradient(90deg, #969ea9, #b7bdc7 30%, #8f97a3); }
+.sheet[data-tone="tray"] { --fill: #dde0e6; --rim: #f7f8fa; }
+.sheet[data-tone="deck"] { --fill: linear-gradient(118deg, #f4f5f7, #dde0e5 48%, #cfd3da); --rim: #fbfcfd; }
+.sheet[data-tone="lid"] { --fill: #08090c; --rim: #a4abb6; }
+.sheet[data-tone="board"] { --edge: #082154; --fill: linear-gradient(120deg, #1b57c9, #0f3c98); --rim: #6d9df3; }
+.sheet[data-tone="ram"] { --edge: #0a3a9c; --fill: #2f7bff; --rim: #9cc2ff; }
+.sheet[data-tone="ssd"] { --edge: #0a3a9c; --fill: #2f7bff; --rim: #9cc2ff; }
+.sheet[data-tone="fan"] { --edge: #0a2458; --fill: linear-gradient(135deg, #2a4f9f, #122f6d); --rim: #7fa3e6; }
+.sheet[data-tone="pipe"] { --edge: #7d92bf; --fill: linear-gradient(#f6f9ff, #aebfdf 55%, #8397c1); }
+.sheet[data-tone="cpu"] { --edge: #7d92bf; --fill: linear-gradient(135deg, #f8faff, #aebfdf); --rim: #fff; }
+.sheet[data-tone="battery"] { --edge: #050d22; --fill: #0b1b40; --rim: #3a5798; }
+.cpu { position: absolute; inset: 1.5em; border-radius: .5em; box-shadow: inset 0 0 0 .2em #7d92bf; }
+.battery { display: flex; gap: .7em; height: 100%; padding: .9em; }
+.battery i { flex: 1; border-radius: .7em; background: linear-gradient(120deg, #1c3873, #122755); }
+.battery span { position: absolute; left: 50%; top: 50%; display: grid; width: 7em; height: 7em; margin: -3.5em; place-items: center; border-radius: 50%; background: #0b1b40; color: #9cc2ff; }
+.battery svg { width: 4.4em; height: 4.4em; }
+
+/* Pieza por revisar: se ilumina sin cambiar de forma. */
+.part[data-lit="true"] > .sheet > .face { box-shadow: inset 0 0 0 .3em #fff, 0 0 0 .35em var(--principal), 0 0 3em .6em rgba(13, 99, 246, .75); }
+.part[data-dim="true"] > .sheet > :is(.face, .slice)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(236, 242, 252, .62); }
+
+/* ---------- Tapa y pantalla ---------- */
+.lidBack { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(118deg, #f4f5f7, #c9ced6); transform: translateZ(-.9em) rotateY(180deg); backface-visibility: hidden; }
+.hinge { position: absolute; left: -21em; top: -.9em; width: 42em; height: 1.2em; border-radius: .5em; background: linear-gradient(#3b404a, #14161b); transform: translateZ(-.2em); }
+.screens { position: absolute; inset: 1.05em 1.05em 1.35em; overflow: hidden; border-radius: 1.1em; background: radial-gradient(ellipse at 30% 10%, #1c2338, #0a0d16 62%); }
+.screens::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255, 255, 255, .1) 24%, transparent 24.4%); }
+
+/* Polvo que sale del ventilador: un gesto corto, no una nube. */
+.dust { position: absolute; left: 0; top: 0; width: 1.1em; height: 1.1em; border-radius: 50%; background: #7f8ca6; opacity: 0; }

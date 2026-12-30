@@ -1,0 +1,67 @@
+/* Gabinete: 46 de fondo, 50 de alto y 22 de ancho. El cristal mira a quien ve la página y el frente queda a la derecha. */
+.object { position: absolute; left: 63%; top: calc(50% + 2.4rem); font-size: min(.694cqw, (100cqh - 9rem) / 74); perspective: 190em; pointer-events: none; font-family: Inter, system-ui, sans-serif; }
+.rig, .tower, .part { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.rig { transform: translate3d(0, 29em, 0) scale(1.08) rotateX(-13deg) rotateY(-27deg); }
+.glow { position: absolute; left: -44em; top: -30em; width: 88em; height: 60em; background: radial-gradient(closest-side, var(--floor-light, rgba(77, 141, 255, .5)), rgba(13, 99, 246, .14) 62%, transparent); transform: rotateX(90deg); }
+.plane { position: absolute; display: block; backface-visibility: hidden; }
+
+.tower { --light: #4d8dff; --ring: #7eb0ff; }
+.back { left: -23em; top: -50em; width: 46em; height: 50em; background: radial-gradient(ellipse at 40% 42%, color-mix(in srgb, var(--light) 46%, #0b1b40), #0b1b40 62%, #071230); transform: translateZ(-10.6em); }
+.back b { position: absolute; right: 7.4em; top: 8em; width: 1.6em; height: 7em; border-radius: 1em; background: #040a1c; box-shadow: inset 0 0 0 .16em #3a5798; }
+.back b:nth-child(2) { top: 19em; } .back b:nth-child(3) { top: 30em; }
+.rear { left: -11em; top: -50em; width: 22em; height: 50em; background: #0d214f; transform: translateX(-22.8em) rotateY(90deg); }
+.rear .fan { position: absolute; left: 4em; top: 5em; width: 14em; }
+.floor { left: -23em; top: -11em; width: 46em; height: 22em; background: linear-gradient(#0a1a40, #17336f); transform: translateY(-1em) rotateX(90deg); }
+.right { left: -11em; top: -50em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8em; width: 22em; height: 50em; background: linear-gradient(90deg, #dbe5f7, #a9bcdf); box-shadow: inset 0 0 0 .3em #fff; transform: translateX(23em) rotateY(90deg); }
+.right .fan { width: 14.6em; height: 14.6em; }
+.top { left: -23em; top: -61em; width: 46em; height: 22em; background: linear-gradient(#cddaf0, #fff); box-shadow: inset 0 0 0 .3em #fff; transform: rotateX(90deg); }
+.top b { position: absolute; left: 4em; right: 11em; top: 3.4em; bottom: 3.4em; border-radius: 1.4em; background: radial-gradient(circle, #8397c1 30%, transparent 34%) 0 0 / 1.4em 1.4em, #dfe8f7; box-shadow: inset 0 0 0 .2em #a9bbdd; }
+.top u { position: absolute; right: 3.4em; top: 8.6em; width: 4.4em; height: 4.4em; border-radius: 50%; border: .5em solid var(--principal); background: #fff; box-shadow: 0 0 1.4em rgba(13, 99, 246, .7); }
+.frame { left: -23em; top: -50em; width: 46em; height: 50em; border: 1.3em solid #f4f8ff; border-bottom-width: 1.7em; background: transparent; box-shadow: inset 0 0 0 .16em #8ea0c6; transform: translateZ(11em); }
+
+.fan { position: relative; display: block; width: 100%; }
+.fan svg { display: block; width: 100%; height: auto; }
+.fan .blades { position: absolute; inset: 0; animation: spin 1.3s linear infinite paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ring { stroke: var(--ring); transition: stroke .5s; }
+/* Las tapas van completas: recortadas con clip-path, el navegador deja de dibujarlas a ratos. */
+.tower [data-pc] span:nth-child(4) { clip-path: none; }
+.liteFan { aspect-ratio: 1; border-radius: 12%; background: radial-gradient(circle, #0d63f6 0 7%, #f4f8ff 8% 17%, transparent 18% 58%, var(--ring) 59% 63%, #0b1b40 64%), repeating-conic-gradient(#8fb1f5 0 calc(var(--blade) * .55), #0a1a40 calc(var(--blade) * .62) var(--blade)); }
+
+/* ---------- Piezas ---------- */
+.mother { position: absolute; left: -13.5em; top: -31em; width: 27em; height: 31em; filter: none; }
+.mother svg { display: block; width: 100%; height: 100%; }
+.chip { position: absolute; left: -3.4em; top: -3.4em; width: 6.8em; height: 6.8em; border-radius: .5em; background: linear-gradient(135deg, #fff, #aebfdf); box-shadow: inset 0 0 0 .5em #dfe8f7, inset 0 0 0 .66em #8397c1; }
+.stick { --w: 1em; --h: 13.6em; --d: 4.4em; --c: .12em; --front: linear-gradient(var(--ring), #fff 9%, #dfe8f7 10%, #b9c8e6); --side: linear-gradient(var(--ring) 9%, #8fa5d2 10%, #6d85b8); --lid: var(--ring); --bevel: #fff; }
+.heatsink { --w: 9em; --h: 13.4em; --d: 12em; --c: .2em; --front: #e9f0fc; --side: #b9c8e6; --lid: #f6f9ff; --bevel: #fff; }
+.fins { position: absolute; inset: 1.6em 0 .6em; background: repeating-linear-gradient(#fff 0 .46em, #7d92bf .46em .92em); }
+.finSide { position: absolute; inset: 0; background: #93a7cf; }
+.finTop { position: absolute; inset: .6em; border-radius: .5em; background: radial-gradient(circle at 25% 30%, #8397c1 .7em, transparent .8em), radial-gradient(circle at 75% 30%, #8397c1 .7em, transparent .8em), radial-gradient(circle at 25% 70%, #8397c1 .7em, transparent .8em), radial-gradient(circle at 75% 70%, #8397c1 .7em, transparent .8em), linear-gradient(120deg, #fff, #cdd9ee); }
+.coolerFan { --w: 2.6em; --h: 14em; --d: 14em; --c: .2em; --front: linear-gradient(90deg, #1b3778, #0b1b40); --side: #0b1b40; --lid: #2a4f9f; --bevel: #4a6db5; }
+.gpu { --w: 32em; --h: 13em; --d: 4.6em; --c: .3em; --front: linear-gradient(115deg, #fff, #cdd9ee 70%); --side: #93a7cf; --lid: linear-gradient(#dfe8f7, #fff); --bevel: #fff; }
+.gpu .fan { position: absolute; left: 1em; top: .7em; width: 11.6em; height: 11.6em; }
+.gpu .fan + .fan { left: 13.2em; }
+.gpu em { position: absolute; right: 1.2em; top: 1.6em; bottom: 1.6em; width: 4.6em; border-radius: .6em; background: repeating-linear-gradient(#0b1b40 0 .6em, transparent .6em 1.4em); }
+.gpuTop { position: absolute; left: 1.4em; right: 1.4em; bottom: .5em; height: .7em; border-radius: 1em; background: var(--ring); box-shadow: 0 0 1.6em var(--light); }
+.psu { --w: 18em; --h: 9.6em; --d: 16em; --c: .3em; --front: linear-gradient(115deg, #2a4f9f, #122f6d); --side: #0b1b40; --lid: linear-gradient(#21458f, #3a63b8); --bevel: #7fa3e6; }
+.psu strong { position: absolute; left: .75em; top: 50%; color: #fff; font: 600 2em/1 var(--sora); transform: translateY(-50%); }
+.psuGrid { position: absolute; right: .9em; top: 1em; width: 7.4em; height: 7.6em; border-radius: 50%; background: repeating-radial-gradient(circle, #071230 0 .5em, #7fa3e6 .5em .72em); }
+.psuTop { position: absolute; inset: 1.6em 2em; border-radius: 1em; background: repeating-linear-gradient(90deg, #0b1b40 0 .5em, transparent .5em 1.2em); }
+.drive { --w: 13em; --h: 8.6em; --d: 2.4em; --c: .3em; --front: linear-gradient(120deg, #2f7bff, #0d4fd0); --side: #0a3a9c; --lid: #7eb0ff; --bevel: #a9c9ff; }
+.drive strong { position: absolute; left: .5em; top: .55em; color: #fff; font: 700 2.8em/1 var(--sora); }
+.drive i { position: absolute; left: 1.4em; right: 1.4em; bottom: 1.3em; height: .5em; border-radius: 1em; background: rgba(255, 255, 255, .6); }
+.glass { position: absolute; left: -21.8em; top: -48.8em; width: 43.6em; height: 47.2em; border-radius: .8em; background: linear-gradient(112deg, rgba(255, 255, 255, .24) 0 11%, rgba(255, 255, 255, .04) 11.3% 20%, rgba(255, 255, 255, .13) 20.3% 25%, rgba(120, 175, 255, .05) 25.3%); box-shadow: inset 0 0 0 .22em rgba(214, 230, 255, .75); }
+.glass u { position: absolute; left: .8em; top: .8em; width: 1.4em; height: 1.4em; border-radius: 50%; background: #dfe8f7; box-shadow: inset 0 0 0 .3em #8397c1; }
+.glass u:nth-child(2), .glass u:nth-child(4) { left: auto; right: .8em; } .glass u:nth-child(n + 3) { top: auto; bottom: .8em; }
+
+/* La luz de color es solo para Gaming, y discreta: aros y filos, nunca toda la torre. */
+.tower[data-purpose="gaming"] { --light: #5b6cff; --ring: #8f8bff; }
+.tower[data-purpose="gaming"] .right .fan:nth-child(1) .ring { stroke: #4dc4ff; }
+.tower[data-purpose="gaming"] .right .fan:nth-child(3) .ring { stroke: #c77dff; }
+.tower[data-purpose="gaming"] .gpu .fan:first-child .ring { stroke: #4dc4ff; }
+.tower[data-purpose="gaming"] .gpu .fan + .fan .ring { stroke: #c77dff; }
+
+@media (max-width: 1099px) {
+  .object { left: 50%; font-size: min(2.564cqw, (100cqh - 20.5rem) / 47, 15px); }
+  .rig { transform: translate3d(0, 15em, 0) scale(.64) rotateX(-13deg) rotateY(-24deg); }
+}

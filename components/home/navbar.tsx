@@ -2,16 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { navItems, quoteWhatsappUrl } from "@/components/home/site-data";
 
 type NavbarProps = {
   items?: ReadonlyArray<{ label: string; href: string }>;
   homeHref?: string;
+  /** En páginas interiores: texto del enlace que regresa a la portada. */
+  back?: string;
+  /** Botón principal del menú. */
+  cta?: { label: string; href: string };
 };
 
-export function Navbar({ items = navItems, homeHref = "#inicio" }: NavbarProps = {}) {
+export function Navbar({ items = navItems, homeHref = "#inicio", back, cta = { label: "Cotizar proyecto", href: quoteWhatsappUrl } }: NavbarProps = {}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -39,14 +43,15 @@ export function Navbar({ items = navItems, homeHref = "#inicio" }: NavbarProps =
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
+          {back && <a href={homeHref} className="nav-link inline-flex items-center gap-1.5"><ArrowLeft className="size-4" aria-hidden />{back}</a>}
           {items.map((item) => (
             <a key={item.href} href={item.href} className="nav-link">{item.label}</a>
           ))}
         </div>
 
         <div className="flex items-center gap-3">
-          <a href={quoteWhatsappUrl} target="_blank" rel="noreferrer" className="nav-cta hidden sm:inline-flex">
-            Cotizar proyecto <ArrowUpRight className="size-4" aria-hidden />
+          <a href={cta.href} target="_blank" rel="noreferrer" className="nav-cta hidden sm:inline-flex">
+            {cta.label} <ArrowUpRight className="size-4" aria-hidden />
           </a>
           <button
             type="button"
@@ -71,11 +76,12 @@ export function Navbar({ items = navItems, homeHref = "#inicio" }: NavbarProps =
             className="border-t border-white/10 bg-noche px-5 pb-6 pt-3 lg:hidden"
           >
             <div className="mx-auto grid max-w-[90rem] gap-1">
+              {back && <a href={homeHref} className="flex items-center gap-2 rounded-md px-4 py-3 text-lg font-medium text-white hover:bg-white/10"><ArrowLeft className="size-5" aria-hidden />{back}</a>}
               {items.map((item) => (
                 <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-md px-4 py-3 text-lg font-medium text-white hover:bg-white/10">{item.label}</a>
               ))}
-              <a href={quoteWhatsappUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-principal px-5 py-3.5 font-semibold text-white">
-                Cotizar proyecto <ArrowUpRight className="size-4" />
+              <a href={cta.href} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-principal px-5 py-3.5 font-semibold text-white">
+                {cta.label} <ArrowUpRight className="size-4" />
               </a>
             </div>
           </motion.div>

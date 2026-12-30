@@ -1,0 +1,72 @@
+/* ---------- Preguntas ---------- */
+.questions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem 5rem; padding: 6.5rem max(3rem, calc((100vw - 84rem) / 2)); background: var(--claro); color: var(--profundo); }
+.questions.questions { scroll-margin-top: -3rem; }
+.questions.questions h2, .closing.closing h2 { font: 600 clamp(2.4rem, 3.6vw, 3.6rem)/1.05 var(--sora); letter-spacing: -.035em; text-wrap: balance; }
+.heading p { max-width: 24rem; margin-top: 1rem; font-size: 1.1875rem; line-height: 1.45; color: #33488a; text-wrap: balance; }
+.list details { border-top: 1px solid #b9cdf3; }
+.list details:last-child { border-bottom: 1px solid #b9cdf3; }
+.list summary { display: flex; min-height: 3.75rem; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; transition: color .2s; }
+.list summary::-webkit-details-marker { display: none; }
+.list summary:hover { color: var(--principal); }
+.list summary:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; border-radius: .3rem; }
+.list svg { flex: none; width: 1.4rem; height: 1.4rem; color: var(--principal); transition: transform .25s; }
+.list details[open] svg { transform: rotate(45deg); }
+.list details p { max-width: 44rem; padding: 0 2.5rem 1.4rem 0; font-size: 1.0625rem; line-height: 1.6; color: #33488a; }
+
+/* ---------- Cierre ---------- */
+.closing { position: relative; isolation: isolate; height: 100svh; min-height: 46rem; max-height: 64rem; overflow: hidden; container-type: size; background: var(--noche); color: #fff; }
+.copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: min(7.5rem, 13cqh) 1.25rem 0; text-align: center; }
+.copy h2 { max-width: 24ch; }
+.copy p { max-width: 35rem; margin: 1rem 0 1.6rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.45; color: #d3dcee; text-wrap: balance; }
+.copy small { margin-top: .9rem; font-size: 1rem; color: #c9d4ea; }
+.copy a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* La órbita es un círculo enorme: todo lo que gira alrededor de su centro sigue la misma curva. */
+.stage { position: absolute; inset: 0; font-size: min(1cqh, .72cqw); }
+.orbit { position: absolute; left: 50%; top: 76cqh; }
+.path { position: absolute; left: -110em; top: 0; width: 220em; height: 220em; border: .18em solid rgba(126, 176, 255, .55); border-radius: 50%; }
+.arm { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 110em; transform: rotate(var(--at)); }
+.laptopArm { --at: -6.5deg; }
+.astroArm { --at: 9deg; }
+.view { position: absolute; left: 0; top: 0; perspective: 150em; }
+.laptop { position: absolute; left: 0; top: 5em; font-size: .5em; transform-style: preserve-3d; transform: rotateX(-17deg) rotateY(-20deg); }
+/* Armada solo se ven la base, el teclado y la tapa. */
+.laptop > [data-w] { visibility: hidden; }
+.laptop > [data-w="tray"] { visibility: visible; transform: translateY(-1.7em); }
+.laptop > [data-w="deck"] { visibility: visible; transform: translateY(-2.7em); }
+.laptop > [data-w="lid"] { visibility: visible; transform: translate3d(0, -2.4em, -19.4em) rotateX(-14deg); }
+.on { position: absolute; inset: 0; }
+.astro { position: absolute; left: -5.5em; bottom: -5em; width: 11em; max-width: none; height: auto; }
+.float { animation: float 5s ease-in-out infinite; }
+.closing[data-in-view="false"] .float { animation-play-state: paused; }
+@keyframes float { 50% { transform: translateY(-.8em); } }
+
+/* Una sola vez: recorre la curva, frena y enciende. */
+.stage[data-seen="false"] .laptopArm { transform: rotate(-52deg); }
+.stage[data-seen="false"] .on { opacity: 0; }
+.stage[data-seen="true"] .laptopArm { transition: transform 2.4s cubic-bezier(.16, .8, .3, 1); }
+.stage[data-seen="true"] .on { transition: opacity .5s ease-out 1.8s; }
+
+@media (max-width: 1099px) {
+  .questions.questions { scroll-margin-top: 0; }
+  .questions { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.5rem 1.25rem 3rem; }
+  .questions.questions h2, .closing.closing h2 { font-size: clamp(1.75rem, 6vw, 2.75rem); }
+  .heading p { margin-top: .5rem; font-size: 1.0625rem; }
+  .list summary { min-height: 3.1rem; padding: .45rem 0; font-size: 1.0625rem; }
+  .list details p { padding: 0 0 1.1rem; font-size: 1rem; }
+  .closing { height: 82svh; min-height: 37rem; }
+  .copy { padding-top: 3rem; }
+  .copy p { margin: .7rem 0 1.2rem; }
+  .copy small { margin-top: .7rem; font-size: .9375rem; }
+  .copy a { width: 100%; max-width: 24rem; }
+  .stage { font-size: min(1.95cqw, 1.1cqh); }
+  .orbit { top: 80cqh; }
+  .laptopArm { --at: -4deg; }
+  .astroArm { --at: 9deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .laptopArm.laptopArm { transform: rotate(var(--at)); transition: none; }
+  .stage .on.on { opacity: 1; transition: none; }
+  .float { animation: none; }
+  .list svg { transition: none; }
+}

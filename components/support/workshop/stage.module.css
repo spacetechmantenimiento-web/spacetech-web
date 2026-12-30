@@ -1,0 +1,44 @@
+/* 1em = 10px en 1440x900 y en 390x844, igual que en la portada. */
+.object { position: absolute; left: 65.5%; top: calc(50% + 2.4rem); font-size: min(.694cqw, (100cqh - 9rem) / 74); perspective: 190em; pointer-events: none; color: var(--profundo); font-family: Inter, system-ui, sans-serif; line-height: 1.2; }
+.rig, .layer { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.rig, .layer { transform: var(--wide); }
+.shadow { position: absolute; left: -42em; top: -30em; width: 84em; height: 60em; background: radial-gradient(closest-side, rgba(10, 42, 107, .3), rgba(10, 42, 107, .1) 62%, transparent); transform: rotateX(90deg); }
+.rig[data-live] { transition: transform .75s cubic-bezier(.3, .85, .3, 1); }
+.layer[data-hide="true"] { visibility: hidden; }
+
+/* El haz: un plano de luz que recorre las capas. */
+.beam { position: absolute; left: -36em; top: -25em; width: 72em; height: 50em; border-radius: 3em; background: linear-gradient(100deg, rgba(13, 99, 246, .1), rgba(77, 141, 255, .3)); box-shadow: inset 0 0 0 .3em var(--principal), 0 0 4em rgba(13, 99, 246, .55); transform: rotateX(90deg); }
+
+/* Gestos cortos que demuestran un servicio, una sola vez. */
+.object[data-effect="diagnostico"] .beam { animation: sweep 1.6s .35s cubic-bezier(.45, 0, .35, 1) backwards; }
+/* Las aspas giran sobre su propio centro (FanArt las dibuja en un cuadro de 116). */
+.object [data-w="fan"] [data-part="blades"] { transform-origin: 58px 58px; }
+.object[data-effect="preventivo"] [data-w="fan"] [data-part="blades"] { animation: spin 2.6s .3s cubic-bezier(.3, .1, .2, 1); }
+.object[data-effect="preventivo"] [data-dust] { animation: blow 1.5s .55s ease-out; }
+.object[data-effect="preventivo"] [data-dust="1"] { --to: -9em, -11em, 6em; } .object[data-effect="preventivo"] [data-dust="2"] { --to: -4em, -16em, 3em; } .object[data-effect="preventivo"] [data-dust="3"] { --to: 5em, -13em, 7em; }
+.object[data-effect="preventivo"] [data-dust="4"] { --to: 9em, -9em, 2em; } .object[data-effect="preventivo"] [data-dust="5"] { --to: -13em, -7em, 1em; } .object[data-effect="preventivo"] [data-dust="6"] { --to: 1em, -19em, 5em; }
+@keyframes sweep { from { transform: translateY(-34em) rotateX(90deg); } 45% { transform: translateY(24em) rotateX(90deg); } }
+@keyframes spin { to { transform: rotate(1440deg); } }
+@keyframes blow { from { opacity: 0; transform: translate3d(0, -1em, 0); } 25% { opacity: .85; } to { opacity: 0; transform: translate3d(var(--to, 0em, -14em, 8em)); } }
+
+/* Punto en la pieza, línea fina y nombre fuera de la laptop. */
+.guide { position: absolute; left: 0; top: 0; animation: point .3s .45s ease-out backwards; }
+.object[data-film] .guide { opacity: 0; transition: opacity .2s; animation: none; }
+.object[data-film] .guide[data-on="true"] { opacity: 1; }
+@keyframes point { from { opacity: 0; } }
+.guide::before { content: ""; position: absolute; left: -.55em; top: -.55em; z-index: 1; width: 1.1em; height: 1.1em; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .3em var(--principal); }
+.guide i { position: absolute; left: 0; top: -.1em; height: .2em; background: var(--principal); transform-origin: 0 50%; }
+.guide span { position: absolute; left: 0; top: 0; }
+.guide b { position: absolute; left: 0; top: 0; border-radius: 2em; background: #fff; padding: .5em 1em; color: var(--profundo); font-size: 1.6em; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 .1em var(--principal), 0 .8em 1.6em -.6em rgba(10, 42, 107, .3); transform: translate(-.6em, -50%); }
+.guide[data-side="left"] b { left: auto; right: 0; transform: translate(.6em, -50%); }
+.guide[data-wide="false"] { display: none; }
+
+@media (min-width: 1100px) and (max-height: 820px), (min-width: 1100px) and (max-width: 1339px) { .guide b { font-size: 1.95em; } }
+@media (max-width: 1099px) {
+  .object { left: 50%; font-size: min(2.564cqw, (100cqh - 20.5rem) / 47, 15px); }
+  .rig, .layer { transform: var(--tall); }
+  .guide { display: none; }
+  .guide[data-wide="false"] { display: block; }
+  .guide b { font-size: max(1.4em, 13px); }
+}
+@media (prefers-reduced-motion: reduce) { .object :is(.rig, .guide, .beam, [data-dust], [data-part="blades"]) { transition: none; animation: none !important; } }

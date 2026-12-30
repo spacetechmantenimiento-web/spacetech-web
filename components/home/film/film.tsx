@@ -50,19 +50,19 @@ export function Film() {
               </div>)}
             </div>
             <Plate name="flow">
-              <div className={styles.steps4} data-part="open">{["Pedido", "Cotización", "Cobro", "Entrega"].map((name, index) => <span key={name}>{index > 0 && <ArrowRight aria-hidden />}<b>{name}</b></span>)}</div>
+              <div className={styles.buildBody} data-film="buildBody"><div className={styles.steps4} data-part="open">{["Pedido", "Cotización", "Cobro", "Entrega"].map((name, index) => <span key={name}>{index > 0 && <ArrowRight aria-hidden />}<b>{name}</b></span>)}</div></div>
             </Plate>
             <Plate name="screen">
               <TopBar />
-              <div className={styles.wipe} data-film="blueprint" data-part="wipe"><div className={styles.blueprint}>
+              <div className={styles.wipe} data-film="blueprint" data-part="wipe"><div className={styles.blueprint}><div className={styles.planBody} data-film="planBody">
                 <svg className={styles.draft} viewBox="0 0 880 550">
                   <path pathLength="1" d="M60 22H820M60 11v22M820 11v22" /><path pathLength="1" d="M28 40v470M17 40h22M17 510h22" />
                   <rect x="60" y="40" width="760" height="58" rx="12" />
                   {[[75, 121], [448, 121], [75, 315], [448, 315]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="357" height="180" rx="16" />)}
                 </svg>
                 {[-1, 0, 1].map(index => <i key={index} style={order(index)} />)}
-                <em>Demostración</em>
-              </div></div>
+                <div className={styles.planBody} data-film="planLabel"><em>Demostración</em></div>
+              </div></div></div>
             </Plate>
           </div>
           {pieceIds.map(id => {

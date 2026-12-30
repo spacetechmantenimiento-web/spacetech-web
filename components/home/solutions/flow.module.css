@@ -1,0 +1,71 @@
+.node, .padAt { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.padAt[data-node="pedido"] { transform: translate3d(-36.5em, 0, 11em); }
+.padAt[data-node="cotizacion"] { transform: translate3d(-12.5em, 0, -11em); }
+.padAt[data-node="aviso"] { transform: translate3d(12.5em, 0, 11em); }
+.padAt[data-node="inventario"] { transform: translate3d(36.5em, 0, -11em); }
+.link { display: none; }
+.pad { position: absolute; left: -7em; top: -7em; width: 14em; height: 14em; border-radius: 50%; background: radial-gradient(#fff 30%, #a9c5fb 32% 46%, #e2ebfe 48%); box-shadow: 0 0 0 .3em #8fb1f5; transform: rotateX(90deg) translateZ(.4em); }
+.pad[data-state="on"] { background: radial-gradient(#fff 28%, var(--principal) 32% 52%, #a9c9ff 55%); box-shadow: 0 0 0 .3em var(--principal), 0 0 4em 1em rgba(13, 99, 246, .5); }
+.card { --w: 21em; --h: 23em; --r: 2em; --edge: #a9c5fb; }
+.node[data-state="on"] .card { --edge: #0a4fd0; }
+.pad[data-state="done"] { background: radial-gradient(#fff 30%, var(--principal) 32% 46%, #dbe8ff 48%); }
+.face { backface-visibility: hidden; position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: inherit; background: #fff; padding: 1.6em; color: var(--profundo); font-family: Inter, system-ui, sans-serif; line-height: 1.25; text-align: left; box-shadow: inset 0 0 0 .14em #b9cdf5; }
+.node[data-state="on"] .face { box-shadow: inset 0 0 0 .3em var(--principal); }
+.face header { display: flex; align-items: center; gap: .9em; margin-bottom: 1.5em; }
+.face header i { display: grid; flex: none; width: 3.8em; height: 3.8em; place-items: center; border-radius: 1.1em; background: #e2ebfe; color: var(--principal); }
+.node[data-state="on"] header i { background: var(--principal); color: #fff; }
+.face header svg { width: 2.2em; height: 2.2em; }
+.face header strong { font: 600 2.05em/1 var(--sora); }
+.bubble { border-radius: .3em 1em 1em; background: #e6eefd; padding: .75em .85em; font-size: 1.8em; }
+.bubble[data-mine] { border-radius: 1em .3em 1em 1em; background: var(--principal); color: #fff; }
+.bubble small { display: flex; align-items: center; gap: .3em; margin-top: .5em; font-size: .86em; }
+.bubble small svg { width: 1.2em; height: 1.2em; }
+.doc { display: grid; flex: 1; align-content: center; justify-items: start; gap: .7em; border: .13em solid #c6d6f4; border-radius: 1.1em; padding: 1.2em; background: linear-gradient(#e2ebfe, #e2ebfe) 1.2em calc(100% - 1.6em) / 55% .5em no-repeat; }
+.doc { background: none; }
+.doc strong { font: 600 2em/1 var(--sora); }
+.doc span { font-size: 1.75em; }
+.doc b { border-radius: 2em; background: #e2ebfe; padding: .35em .9em; font-size: 1.7em; font-weight: 600; color: #0a4fd0; }
+.stock { display: grid; flex: 1; align-content: center; justify-items: center; gap: .5em; border-radius: 1.1em; background: var(--claro); }
+.stock > svg { width: 5em; height: 5em; }
+.stock strong { display: flex; align-items: center; gap: .3em; font: 600 2.5em/1 var(--sora); }
+.stock strong svg { width: .8em; height: .8em; color: var(--principal); }
+.stock span { font-size: 1.7em; }
+.label { position: absolute; left: -19em; top: 0; font-size: 1em; transform: rotateX(90deg) translateZ(.12em); }
+.label b { position: absolute; left: 0; top: 9em; font: 600 2em/1 Inter, system-ui, sans-serif; color: #33488a; }
+.cable { position: absolute; left: -52em; top: -20em; width: 104em; height: 40em; overflow: visible; transform: rotateX(90deg) translateZ(.1em); }
+.cable svg { width: 100%; height: 100%; overflow: visible; }
+.cable path { fill: none; stroke: #a9c5fb; stroke-width: 11; stroke-linecap: round; }
+.cable path[data-s="lit"] { stroke: var(--principal); stroke-dasharray: 1 2; }
+.cable circle { fill: #fff; stroke: var(--principal); stroke-width: 9; }
+
+/* Pantallas de poca altura o angostas: letra más grande. */
+@media (min-width: 1100px) and (max-height: 820px), (min-width: 1100px) and (max-width: 1339px) {
+  .face { padding: 1.3em; }
+  .bubble, .doc span, .stock span, .doc b { font-size: 2em; }
+  .bubble small { font-size: 1em; }
+}
+/* Celular: los pasos bajan en zigzag. */
+@media (max-width: 1099px) {
+  .cable, .padAt { display: none; }
+  .link { position: absolute; left: -.25em; top: 0; display: block; width: .5em; height: 2.4em; background: var(--principal); transform-origin: 50% 0; }
+  .link[data-link="cotizacion"] { transform: translate3d(-2em, -38.95em, -.6em); }
+  .link[data-link="aviso"] { transform: translate3d(2em, -26.65em, -.6em); }
+  .link[data-link="inventario"] { transform: translate3d(-2em, -14.35em, -.6em); }
+  .label { left: -12.5em; top: 0; transform: none; }
+  .label b { top: 0; font-size: 1.5em; }
+  .card { --w: 30em; --h: 10em; --r: 1.6em; }
+  .face { flex-direction: row; align-items: center; gap: 1em; padding: 1em 1.2em; }
+  .face header { flex: none; flex-direction: column; justify-content: center; width: 9em; gap: .5em; margin: 0; }
+  .face header i { width: 3.2em; height: 3.2em; }
+  .face header strong { font-size: 1.5em; }
+  .bubble { flex: 1; padding: .6em .7em; font-size: 1.5em; }
+  .bubble small { margin-top: .3em; font-size: .94em; }
+  .doc { gap: .4em; padding: .7em 1em; grid-template-columns: 1fr auto; align-items: center; align-self: stretch; }
+  .doc strong { font-size: 1.6em; white-space: nowrap; }
+  .doc span { grid-row: 2; font-size: 1.5em; }
+  .doc b { grid-area: 1 / 2 / 3; font-size: 1.5em; }
+  .stock { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: .1em 1em; align-self: stretch; padding: 0 1em; }
+  .stock > svg { grid-row: 1 / 3; width: 4em; height: 4em; }
+  .stock strong { font-size: 1.9em; align-self: end; }
+  .stock span { font-size: 1.5em; align-self: start; }
+}

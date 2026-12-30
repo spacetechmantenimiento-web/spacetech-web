@@ -1,0 +1,60 @@
+.section { position: relative; background: var(--claro); color: var(--profundo); }
+.header { padding: 6rem 1.25rem 1.5rem; text-align: center; }
+.header h2 { max-width: 14ch; margin: 0 auto; font: 600 clamp(2.5rem, 6vw, 5rem)/1.04 var(--sora); letter-spacing: -.035em; text-wrap: balance; }
+.header a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 1.25rem; padding: 0 .75rem; font-weight: 600; color: var(--principal); }
+.header a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.header svg { width: 1.1rem; height: 1.1rem; }
+
+.track { position: relative; height: 350svh; }
+.stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: radial-gradient(ellipse 60% 66% at 66% 54%, #fff 30%, var(--claro) 100%); }
+.frame { position: absolute; inset: 0 0 auto; height: 100svh; container-type: size; }
+
+/* El texto se lee completo o no está: nunca se queda a medias al detener el scroll. */
+.caption { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .16s ease-in, transform .16s ease-in; }
+.caption[data-state="before"] { transform: translateY(22px); }
+.caption[data-state="after"] { transform: translateY(-22px); }
+.caption[data-state="on"] { opacity: 1; transform: none; transition: opacity .3s ease-out .12s, transform .4s cubic-bezier(.2, .8, .3, 1) .12s; }
+.caption[data-state="on"] .cta { pointer-events: auto; }
+.copy { position: absolute; left: clamp(1.25rem, 5vw, 6rem); top: 50%; width: min(26rem, 28vw); transform: translateY(-60%); }
+.copy h3 { font: 600 clamp(2.4rem, min(3.6vw, 7svh), 3.6rem)/1.05 var(--sora); letter-spacing: -.035em; text-wrap: balance; }
+.copy p { margin-top: 1.1rem; font-size: clamp(1.0625rem, 1.4vw, 1.3rem); line-height: 1.45; color: #33488a; text-wrap: pretty; }
+.cta { position: absolute; left: clamp(1.25rem, 5vw, 6rem); top: calc(50% + 7.6rem); display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; border-radius: 4rem; background: var(--principal); padding: 0 1.6rem; color: #fff; font-weight: 600; transition: background .2s; }
+.cta:hover { background: #0a4fd0; }
+.section :is(.cta, .steps button, .skip a, .header a):focus-visible { outline: 3px solid var(--profundo); outline-offset: 3px; }
+.cta svg { width: 1.1rem; height: 1.1rem; }
+
+.steps { position: absolute; left: calc(clamp(1.25rem, 5vw, 6rem) - 1.1rem); bottom: 1.1rem; display: flex; border-radius: 99px; background: rgba(255, 255, 255, .88); padding: 0 1.1rem; gap: clamp(.8rem, 1.5vw, 1.6rem); }
+.steps button { min-height: 2.75rem; border-bottom: 2px solid transparent; color: #33488a; font-size: 1rem; font-weight: 600; white-space: nowrap; transition: color .2s, border-color .2s; }
+.steps button:hover { color: var(--principal); }
+.steps button[aria-current] { border-color: var(--principal); color: var(--principal); }
+
+/* Empieza más abajo para no encimarse con "Hablemos", que se oculta al entrar la escena. */
+.skip { position: absolute; inset: 45svh 0 0; z-index: 3; pointer-events: none; }
+.skip a { position: sticky; top: calc(100svh - 4.1rem); float: right; display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 3rem; border: 1px solid #a9bbe0; border-radius: 99px; background: rgba(255, 255, 255, .92); padding: 0 1.05rem; font-size: .9375rem; font-weight: 600; pointer-events: auto; }
+.skip a:hover { border-color: var(--principal); color: var(--principal); }
+.stillScene { position: relative; height: 100svh; min-height: 40rem; }
+.stillScene .frame { height: 100%; }
+
+@media (min-width: 640px) { .track { height: 450svh; } }
+@media (min-width: 1100px) {
+  .track { height: 500svh; }
+  .header { padding: 7rem 2rem 1.5rem; }
+  .header a { display: none; }
+}
+@media (max-width: 1099px) {
+  .stage { background: radial-gradient(ellipse 90% 50% at 50% 56%, #fff 30%, var(--claro) 100%); }
+  .copy { left: 1.25rem; right: 1.25rem; top: 6rem; width: auto; transform: none; text-align: center; }
+  .copy h3 { font-size: clamp(1.75rem, 6vw, 2.75rem); }
+  .copy p { max-width: 30rem; margin: .4rem auto 0; text-wrap: balance; }
+  .cta { left: 1.25rem; right: 1.25rem; top: auto; bottom: 3.6rem; max-width: 24rem; margin: 0 auto; justify-content: center; }
+  .steps { left: 0; right: 0; bottom: .4rem; width: max-content; max-width: 100%; margin: 0 auto; justify-content: center; gap: .75rem; padding: 0 .75rem; }
+  .steps button { font-size: .8125rem; }
+  /* En celular "Saltar" va arriba, junto al título: abajo están el botón y los nombres. */
+  .skip { display: none; }
+}
+@media (max-width: 379px) { .steps { gap: .5rem; } .steps button { letter-spacing: -.02em; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { display: none; }
+  .header a { display: none; }
+}

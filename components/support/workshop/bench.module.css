@@ -1,0 +1,103 @@
+/* Mesa de trabajo. 1em = 10px en 1440x900 y en 390x844. */
+.object.object { left: 67.4%; top: calc(50% + 11em); font-size: min(.694cqw, (100cqh - 6rem) / 80); }
+.rig, .item, .lift { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.rig, .item { transform: var(--wide); }
+/* La RAM y el SSD sueltos ya llevan su lugar en .item. */
+.lift { --wide: none; --tall: none; }
+.table, .mat, .apron, .under { position: absolute; display: block; }
+.object.object { --tw: 112em; --td: 70em; --mw: 104em; --md: 62em; }
+.table { left: calc(var(--tw) / -2); top: calc(var(--td) / -2); width: var(--tw); height: var(--td); border-radius: 1.6em; background: linear-gradient(115deg, #fff, #dfe7f5 60%, #c5d2e9); transform: translateY(.3em) rotateX(90deg); }
+.apron { left: calc(var(--tw) / -2 + .8em); top: .3em; width: calc(var(--tw) - 1.6em); height: 3.4em; border-radius: 0 0 .6em .6em; background: linear-gradient(#a9bbdd, #7f95c0); transform: translateZ(calc(var(--td) / 2 - .1em)); }
+/* Tapete antiestático: hule azul con cuadrícula y su broche de tierra. */
+.mat { left: calc(var(--mw) / -2); top: calc(var(--md) / -2); width: var(--mw); height: var(--md); border-radius: 1.2em; background: radial-gradient(circle at 2.6em calc(100% - 2.6em), #dfe6f2 .8em, #5f6d86 .82em 1.3em, transparent 1.34em), linear-gradient(rgba(150, 190, 255, .17) .12em, transparent .12em) 0 0 / 4em 4em, linear-gradient(90deg, rgba(150, 190, 255, .17) .12em, transparent .12em) 0 0 / 4em 4em, linear-gradient(115deg, #1c4fae, #123a8a); box-shadow: inset 0 0 0 .3em #4d86ee; transform: rotateX(90deg); }
+.under { left: -33em; top: -23em; width: 68em; height: 50em; background: radial-gradient(closest-side, rgba(4, 12, 34, .6) 60%, transparent); transform: translateY(.4em) rotateX(90deg); }
+.flat { position: absolute; transform: translate(-50%, -50%) rotateX(90deg); }
+.flat svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flat .cast { filter: brightness(0) blur(.35em); opacity: .5; transform: translate(.5em, .8em); }
+.fill { display: block; width: 100%; height: 100%; }
+.tray { --w: 21em; --h: 2em; --d: 13em; --c: 1em; --front: linear-gradient(#fff, #b7c4dc); --side: #93a3c2; --lid: #e8edf5; --bevel: #c7d2e6; }
+.lamp { position: absolute; left: -5.1em; top: -39.6em; width: 28em; height: 40em; }
+/* La tapa ya trae sus esquinas en el dibujo: recortarla con clip-path la hacía desaparecer a ratos. */
+.tray.tray > :nth-child(4) { background: none; clip-path: none; }
+.lampBase, .lampShadow { position: absolute; left: -5.6em; top: -5.6em; width: 11.2em; height: 11.2em; border-radius: 50%; }
+.lampBase { background: linear-gradient(120deg, #f8fafd, #b4c0d6); box-shadow: inset 0 0 0 .2em #dfe6f2; }
+.lampBase:nth-of-type(2) { background: #8696b4; box-shadow: none; }
+.lampShadow { left: -6.4em; top: -4.8em; width: 14.5em; height: 13.5em; background: radial-gradient(closest-side, rgba(4, 12, 34, .75) 60%, transparent); transform: translateY(-.1em) rotateX(90deg); }
+/* La zona que responde no se mueve: así la herramienta no parpadea al levantarse. */
+.hit { position: absolute; left: 0; top: 0; border-radius: 1em; pointer-events: auto; cursor: help; transform: translate(-50%, -50%) translateY(-1em) rotateX(90deg); }
+[data-tool="tornillos"] .hit { transform: translate(-50%, -50%) translateY(-2.2em) rotateX(90deg); }
+[data-tool="lampara"] .hit { left: -5em; transform: translateY(-100%); }
+.hit:focus-visible { outline: .4em solid #fff; outline-offset: .5em; }
+.lift { transition: transform .35s cubic-bezier(.2, .9, .3, 1.25); }
+[data-tool][data-on="true"] .lift { transform: translateY(-4.5em); }
+[data-tool="lampara"][data-on="true"] .lift { transform: translateY(-1.6em); }
+/* Detrás de la mesa: se ve de la cintura hacia arriba. El recorte solo quita lo que la mesa ya tapa. */
+.astro { position: absolute; left: 20.4em; top: -30em; width: 25em; max-width: none; height: auto; clip-path: inset(0 0 27% 0); }
+
+.tip { position: absolute; left: 0; top: 0; transform: var(--wide); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
+.tip[data-on="true"] { opacity: 1; visibility: visible; }
+.tip span { position: absolute; bottom: 1.2em; left: 0; width: max-content; max-width: 13.75rem; border-radius: 1rem; background: #fff; padding: .7rem 1rem; color: #33488a; font-size: .9375rem; line-height: 1.35; text-wrap: balance; box-shadow: 0 1rem 2rem -.8rem rgba(4, 12, 34, .7); transform: translateX(-50%); }
+.tip strong { display: block; color: var(--profundo); font: 600 1.0625rem/1.3 var(--sora); }
+
+/* ---------- Guía del ventilador: línea blanca con filo azul, visible sobre el tapete ---------- */
+.object [data-side] { animation: appear .35s 2.35s ease-out backwards; }
+.object [data-side] > i { top: -.2em; height: .4em; border-radius: 1em; background: #fff; box-shadow: 0 0 0 .14em var(--principal); animation: draw .4s 2.35s ease-out backwards; }
+.object [data-side] b { animation: appear .3s 2.65s ease-out backwards; }
+.object[data-active="true"] [data-side] { opacity: .25; transition: opacity .2s; }
+
+/* ---------- Al cargar, una sola vez ---------- */
+/* El haz: una cortina de luz que cruza la laptop de izquierda a derecha. */
+.scan { position: absolute; left: -22em; top: -39em; width: 44em; height: 39em; background: linear-gradient(rgba(126, 176, 255, 0), rgba(126, 176, 255, .5) 75%, rgba(200, 224, 255, .95)); box-shadow: 0 0 3em rgba(77, 141, 255, .7); opacity: 0; transform: translateX(31em) rotateY(90deg); animation: scan 1.6s .5s cubic-bezier(.45, .05, .55, .95); }
+@keyframes scan { from { opacity: 0; transform: translateX(-31em) rotateY(90deg); } 12%, 88% { opacity: 1; } to { opacity: 0; transform: translateX(31em) rotateY(90deg); } }
+.object [data-screen="diagnostico"] li { animation: appear .3s ease-out backwards; }
+.object [data-screen="diagnostico"] li svg { animation: check .4s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.object [data-screen="diagnostico"] li:nth-child(1), .object [data-screen="diagnostico"] li:nth-child(1) svg { animation-delay: .8s; }
+.object [data-screen="diagnostico"] li:nth-child(2), .object [data-screen="diagnostico"] li:nth-child(2) svg { animation-delay: 1.15s; }
+.object [data-screen="diagnostico"] li:nth-child(3), .object [data-screen="diagnostico"] li:nth-child(3) svg { animation-delay: 1.5s; }
+.object [data-screen="diagnostico"] li:nth-child(4), .object [data-screen="diagnostico"] li:nth-child(4) svg { animation-delay: 1.85s; }
+.object [data-w="fan"] > div > div { animation: light .5s 2.2s ease-out backwards; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes check { from { transform: scale(0); } }
+@keyframes draw { from { clip-path: inset(-1em 100% -1em 0); } to { clip-path: inset(-1em -1em -1em 0); } }
+@keyframes light { from { box-shadow: inset 0 0 0 .14em #7fa3e6; } }
+
+/* ---------- Texto ---------- */
+.hero { position: relative; height: 100svh; min-height: 40rem; overflow: hidden; background: var(--noche); color: #fff; }
+.frame { position: absolute; inset: 0; container-type: size; --margin: max(3rem, calc((100vw - 90rem) / 2 + 3rem)); }
+.copy { position: absolute; z-index: 1; left: var(--margin); top: 50%; width: min(33rem, 36vw); transform: translateY(-46%); }
+.eyebrow { font-weight: 600; color: #a9c9ff; }
+.hero .copy h1 { margin-top: .9rem; font: 600 clamp(2.5rem, min(4vw, 8.2svh), 4.25rem)/1.04 var(--sora); letter-spacing: -.04em; }
+.copy h1 span { display: block; white-space: nowrap; }
+.lead { max-width: 31rem; margin-top: 1.2rem; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; color: #d3dcee; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.7rem; }
+.actions a { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; border-radius: 4rem; padding: 0 1.5rem; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.actions a:first-child { background: var(--principal); } .actions a:first-child:hover { background: #0a4fd0; }
+.actions a:last-child { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); } .actions a:last-child:hover { background: rgba(255, 255, 255, .1); }
+.actions a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.actions svg { width: 1.1rem; height: 1.1rem; }
+.location { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; font-size: .9375rem; color: #c3d2ee; }
+.location svg { flex: none; width: 1rem; height: 1rem; }
+
+@media (max-width: 1099px) {
+  .object.object { --tw: 82em; --td: 88em; --mw: 77em; --md: 82em; left: 50%; top: calc(100% - 15.6em); font-size: min(2.564cqw, (100cqh - 22.6rem) / 48.4, 15px); }
+  [data-tool="lampara"] .lift { font-size: .8em; }
+  .rig, .item { transform: var(--tall); }
+  /* En celular Astro se asoma por encima de la pantalla: casco, manos y herramientas completos. */
+  .astro { left: -2.4em; top: -32.6em; width: 14.25em; }
+  .tip { transform: var(--tall); }
+  .frame { --margin: 1.25rem; }
+  .copy { inset: 6rem var(--margin) auto; width: auto; transform: none; text-align: center; }
+  .eyebrow { font-size: .9375rem; }
+  .hero .copy h1 { margin-top: .4rem; font-size: clamp(1.4rem, min(7.5vw, 5svh), 2.9rem); }
+  .copy h1 span + span { display: inline; }
+  .lead { margin: .6rem auto 0; font-size: 1rem; line-height: 1.4; }
+  .actions { justify-content: center; gap: .5rem; margin-top: .9rem; }
+  .actions { flex-wrap: nowrap; }
+  .actions a { min-height: 3rem; padding: 0 .95rem; font-size: .9375rem; }
+  .actions a:last-child svg { display: none; }
+  .location { justify-content: center; margin-top: .6rem; font-size: .875rem; }
+}
+@media (min-width: 640px) and (max-width: 1099px) { .object.object { font-size: min(2.564cqw, (100cqh - 24.5rem) / 48.4, 15px); } }
+@media (prefers-reduced-motion: reduce) { .object :is([data-side], [data-side] *, .scan, [data-screen] *, [data-w] *) { animation: none !important; } .lift, .tip { transition: none; } }
+/* Tres renglones parejos en celular. */
+@media (min-width: 360px) and (max-width: 639px) { .lead span { display: block; } }

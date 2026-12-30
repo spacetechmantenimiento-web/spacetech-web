@@ -1198,7 +1198,8 @@ body {
   .final-particle-c { display: none; }
   .whatsapp-float span { display: none; }
   .whatsapp-float { right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); width: 3.25rem; height: 3.2rem; justify-content: center; padding: 0; }
-  .footer-main { padding-top: 3.75rem; padding-bottom: 3.5rem; }
+  .footer-main { gap: 2.25rem; padding-top: 3rem; padding-bottom: 2.5rem; }
+  .footer-nav { grid-template-columns: 1fr 1fr; margin-top: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1353,3 +1354,6 @@ body {
   .journey-scene { display: none; }
   .story-chapter { opacity: 1; visibility: visible; transform: none; }
 }
+
+/* Sin JavaScript el menú no sabe cuánto se bajó: siempre lleva fondo para leerse. */
+@media (scripting: none) { .site-nav { background: var(--noche); } }

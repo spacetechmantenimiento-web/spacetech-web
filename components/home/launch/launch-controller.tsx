@@ -95,7 +95,12 @@ export function LaunchController({ className, skipClassName, children }: { class
       write(bloom, "--flood", flood);
       write(hud, "opacity", pose.hud);
 
-      sampleCaptions(current).forEach((value, index) => write(captions[index], "--at", value));
+      // Al terminar la escena el título sale antes de llegar al menú, para que no se vea cortado.
+      const past = root.getBoundingClientRect().bottom < stage.offsetHeight - 12;
+      sampleCaptions(current).forEach((value, index) => {
+        const state = value > 0 ? "before" : value < 0 || past ? "after" : "on";
+        if (captions[index].dataset.state !== state) captions[index].dataset.state = state;
+      });
       const step = stepAt(current);
       steps.forEach((item, index) => { item.dataset.current = String(index === step); });
       root.dataset.scene = sceneAt(current);
@@ -138,6 +143,9 @@ export function LaunchController({ className, skipClassName, children }: { class
     const resize = new ResizeObserver(() => { measure(); render(); });
     resize.observe(stage);
     resize.observe(hero);
+    // Después del final el avance ya no cambia, pero el último título todavía debe salir o volver.
+    const onLeaving = () => { if (current > 0.98) wake(); };
+    window.addEventListener("scroll", onLeaving, { passive: true });
     const stop = scrollYProgress.on("change", onScroll);
     root.addEventListener("pointermove", onPointer, { passive: true });
     root.addEventListener("pointerleave", onLeave);
@@ -148,6 +156,7 @@ export function LaunchController({ className, skipClassName, children }: { class
     return () => {
       clearTimeout(warm);
       stop();
+      window.removeEventListener("scroll", onLeaving);
       observer.disconnect();
       resize.disconnect();
       cancelAnimationFrame(frame);
