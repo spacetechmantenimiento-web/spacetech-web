@@ -14,7 +14,9 @@ export function WhatsAppFloat() {
     const update = () => {
       const height = window.innerHeight;
       const started = launch ? launch.getBoundingClientRect().bottom < height * 0.6 : window.scrollY > height * 0.62;
-      const covered = Array.from(scenes, scene => scene.getBoundingClientRect()).some(({ top, bottom }) => top < height * 0.7 && bottom > height * 0.6);
+      // Con el valor "wide", la sección solo lo esconde en computadora.
+      const wide = window.innerWidth >= 1100;
+      const covered = Array.from(scenes).filter(scene => wide || scene.dataset.fixedScene !== "wide").map(scene => scene.getBoundingClientRect()).some(({ top, bottom }) => top < height * 0.7 && bottom > height * 0.6);
       setVisible(started && !covered);
     };
     update();

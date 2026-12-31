@@ -104,13 +104,14 @@ export function Bench() {
       <div className={styles.item} style={byView(view => put(laptopSpot[view]))} aria-hidden="true">
         <i className={styles.under} />
         <Laptop place={place} screen={<ListScreen name="diagnostico" title="Diagnóstico en curso" rows={[{ text: "Temperatura", note: "Por revisar", look: true }, { text: "Memoria" }, { text: "Disco" }, { text: "Batería" }]} />} />
-        <i className={styles.scan} />
       </div>
       {tools.map(({ id, name, use }) => <div key={id} className={styles.item} data-tool={id} style={byView(view => put(spots[id][view]))}>
         <div className={styles.lift} aria-hidden="true">{art[id]}</div>
         <button type="button" className={styles.hit} aria-label={`${name}: ${use}`} style={{ width: em(spots[id].size[0]), height: em(spots[id].size[1]) }} />
       </div>)}
     </div>
+    {/* El haz va en su propia escena 3D: si comparte la de la mesa, cruza las piezas y Safari tapa algunas al pasar. */}
+    <div className={styles.rig} style={byView(view => rig(cameras[view]))} aria-hidden="true"><div className={styles.item} style={byView(view => put(laptopSpot[view]))}><i className={styles.scan} /></div></div>
     <div aria-hidden="true">
       {views.map(view => <Guide key={view} wide={view === "wide"} camera={cameras[view]} tag={{ text: "Revisar ventilador", on: fanAt(view), to: view === "wide" ? [-9.5, 9.4] : [0.1, 8] }} />)}
       {tools.map(({ id, name, use }) => <p key={id} className={styles.tip} data-tip={id} style={byView(view => { const { x, y } = tipAt(id, view); return `translate(${em(x)},${em(y)})`; })}><span><strong>{name}</strong>{use}</span></p>)}

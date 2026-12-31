@@ -32,7 +32,7 @@
 .problemsGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 48px; gap: 12px; }
 .problemButton { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; min-height: 212px; padding: 28px; text-align: left; border: 1px solid rgba(142,204,238,.14); border-radius: 6px; background: linear-gradient(145deg, rgba(13,44,65,.5), rgba(6,21,36,.1)); transition: transform 300ms, border-color 300ms, box-shadow 300ms; }
 .problemButton > svg { color: #89cce8; transition: transform 300ms, color 300ms; }
-.problemButton > span:not(.problemIndex) { font-family: "Space Grotesk", sans-serif; font-size: 25px; line-height: 1.15; max-width: 210px; }
+.problemButton > span:not(.problemIndex) { font-family: var(--sora); font-size: 25px; line-height: 1.15; max-width: 210px; }
 .problemIndex { position: absolute; top: 25px; right: 23px; font-size: 12px; color: #668fa7; }
 .problemButton:hover, .problemButton[aria-pressed="true"] { border-color: #5597b9; box-shadow: 0 0 38px rgba(63,161,206,.08); transform: translateY(-3px); }
 .problemButton:hover > svg { color: #c1f2ff; transform: translateY(-2px); }
@@ -95,7 +95,7 @@
 .assemblyPart span { font-size: 14px; line-height: 1; }
 .assemblyCooling { width: 110px; left: calc(50% - 55px); }
 .assemblyLine { position: absolute; height: 1px; left: 12%; right: 12%; bottom: 50px; background: linear-gradient(90deg,transparent,#588aa7,transparent); }
-.assemblyMotto { text-align: center; font-family: "Space Grotesk",sans-serif; font-size: 36px; line-height: 1.25; margin-block: 25px 50px; }
+.assemblyMotto { text-align: center; font-family: var(--sora); font-size: 36px; line-height: 1.25; margin-block: 25px 50px; }
 .assemblyMotto span { color: #9cd9eb; }
 .pcComposition { display: grid; grid-template-columns: .85fr 1.15fr; gap: 100px; align-items: start; }
 .pcSelector { display: grid; }

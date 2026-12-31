@@ -34,7 +34,7 @@ export function Launch() {
             <p className={styles.lead}>Sistemas, sitios web y software a medida. Desarrollados en Ciudad de México.</p>
             <div className={styles.actions}>
               <a href={quoteWhatsappUrl} target="_blank" rel="noreferrer" className="primary-action">Cotizar mi proyecto <ArrowUpRight className="size-5" aria-hidden /></a>
-              <a href="#proyectos" className={`secondary-action ${styles.explore}`}>Ver lo que construimos <ArrowDown className="size-5" aria-hidden /></a>
+              <a href="#servicios" className={`secondary-action ${styles.explore}`}>Ver lo que construimos <ArrowDown className="size-5" aria-hidden /></a>
             </div>
           </div>
         </div>

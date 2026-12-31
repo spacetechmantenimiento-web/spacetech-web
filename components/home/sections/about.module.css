@@ -1,0 +1,89 @@
+/* Nosotros. 1em de la escena = 10px en 1440x900 y en 390x844. */
+.about { --hold: 100svh; background: #fff; color: var(--profundo); }
+.inner { display: grid; grid-template-columns: 30rem 1fr; align-items: center; height: 100svh; min-height: 42rem; max-height: 62rem; padding: 5rem max(3rem, calc((100vw - 84rem) / 2)) 0; }
+.copy.copy h2 { font-size: clamp(2.2rem, min(3.5vw, 6.6svh), 3.35rem); }
+.copy > p { max-width: 27rem; color: #33488a; }
+.action { margin-top: 1.8rem; }
+.scenery { position: absolute; inset: 0; }
+.scene { position: relative; height: 100%; font-size: min(.694vw, 1.111svh); }
+.object { position: absolute; left: 52%; top: 58%; perspective: 190em; }
+ul.object { perspective: none; }
+.rig, .shop, .upper { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.rig, .module, .sign, .astro { transform: var(--wide); }
+.orbit { position: absolute; left: -50em; top: -50em; width: 100em; height: 100em; transform: rotateX(90deg); }
+/* Conexión: una banda clara con su línea azul. Crece desde el módulo hacia el negocio. */
+.spoke { position: absolute; left: 0; top: -1.3em; height: 2.6em; transform-origin: 0 50%; }
+.spoke b { position: absolute; inset: 0; border-radius: 1.3em; background: linear-gradient(#c9dcfd 32%, var(--principal) 32% 68%, #c9dcfd 68%); transform-origin: 100% 50%; transition: box-shadow .25s; }
+.spoke[data-view="tall"] { display: none; }
+.node { position: absolute; left: 0; top: 0; transform: var(--wide); }
+.node b { position: absolute; left: -4.6em; top: -4.6em; width: 9.2em; height: 9.2em; border-radius: 50%; background: radial-gradient(circle, var(--principal) 1.5em, #fff 1.6em 3em, var(--principal) 3.1em); transition: transform .3s cubic-bezier(.2, .9, .3, 1.4), box-shadow .25s; }
+/* Tapas redondeadas en vez de recortadas: con clip-path, el navegador deja de dibujarlas a ratos. */
+.rig div > span:nth-child(4) { clip-path: none; border-radius: calc(var(--c) * 1.7); }
+.base { --w: 27em; --h: 1.6em; --d: 26em; --c: 2em; --front: #a9c5fb; --side: #86a8ec; --lid: linear-gradient(120deg, #fff, #e4edfd); --bevel: #98b7f4; }
+.shop { transform: translate3d(0, -1.6em, -2em); }
+.ground { --w: 21em; --h: 11.5em; --d: 17em; --c: .3em; --front: linear-gradient(110deg, #fff, #dfe8f7); --side: linear-gradient(90deg, #b9c8e6, #9fb4dc); --lid: linear-gradient(#cddaf0, #fff); --bevel: #fff; }
+.upper { transform: translate3d(-1.5em, -11.5em, -1.5em); }
+.floor2 { --w: 16em; --h: 9.5em; --d: 12.5em; --c: .3em; --front: linear-gradient(110deg, #1b57c9, #0a2a6b); --side: linear-gradient(90deg, #0a2458, #071a45); --lid: linear-gradient(#3a63b8, #7eb0ff); --bevel: #5b8ff0; }
+.showcase { position: absolute; left: 1.4em; bottom: 1.4em; width: 11em; height: 5.8em; border-radius: .5em; background: linear-gradient(115deg, #a9c9ff 30%, #dbe9ff 30% 44%, #a9c9ff 44%); box-shadow: 0 0 0 .4em var(--profundo); }
+.door { position: absolute; right: 1.5em; bottom: 0; width: 4.8em; height: 7.4em; border-radius: .5em .5em 0 0; background: linear-gradient(115deg, #7eb0ff 40%, #b9d4ff 40% 56%, #7eb0ff 56%); box-shadow: 0 0 0 .4em var(--profundo); }
+.sideWindow { position: absolute; left: 1.6em; top: 3.4em; width: 5.4em; height: 4.6em; border-radius: .5em; background: #7eb0ff; box-shadow: 0 0 0 .4em #dfe8f7; }
+.sideWindow + .sideWindow { left: 9.2em; }
+.pane { position: absolute; left: 1.4em; top: 2.4em; width: 3.4em; height: 4.4em; border-radius: .4em; background: #f4f8ff; box-shadow: 0 0 1em rgba(169, 201, 255, .8); }
+.pane + .pane { left: 6em; } .pane + .pane + .pane { left: 10.6em; }
+/* Apagadas hasta que se conecta su módulo. */
+.pane { transition: background-color .4s, box-shadow .4s; }
+.scenery:is([data-lit="0"], [data-lit="1"], [data-lit="2"], [data-lit="3"]) [data-turn="4"], .scenery:is([data-lit="0"], [data-lit="1"], [data-lit="2"]) [data-turn="3"], .scenery:is([data-lit="0"], [data-lit="1"]) [data-turn="2"], .scenery[data-lit="0"] [data-turn="1"] { background: #2c5cb8; box-shadow: none; }
+.roofBox { position: absolute; inset: 3em 4em; border-radius: .6em; background: var(--profundo); }
+.awning, .valance { position: absolute; left: -11em; width: 22em; background: repeating-linear-gradient(90deg, var(--principal) 0 2.75em, #fff 2.75em 5.5em); }
+.awning { top: -11.4em; height: 4.4em; transform-origin: 50% 0; transform: translateZ(8.6em) rotateX(58deg); }
+.valance { top: -9.07em; height: 1.2em; border-radius: 0 0 .8em .8em; transform: translateZ(12.34em); }
+
+.sign { position: absolute; left: 0; top: 0; }
+.sign svg { position: absolute; left: -2.9em; top: -6.6em; width: 5.8em; height: 5.8em; border-radius: 1.5em; background: var(--principal); padding: 1.2em; color: #fff; stroke-width: 2.2; box-shadow: 0 1.2em 2em -.8em rgba(10, 42, 107, .5); }
+.astro { position: absolute; left: -4.2em; top: -13.9em; width: 8.4em; max-width: none; height: auto; transform-origin: 50% 100%; }
+/* Cada módulo flota sobre su punto de la órbita y conserva su texto plano, siempre legible. */
+.module { position: absolute; left: 0; top: 0; }
+.module::before { content: ""; position: absolute; left: -.15em; bottom: .6em; width: .3em; height: 4.4em; background: linear-gradient(var(--principal), rgba(13, 99, 246, .25)); }
+.module > span { position: absolute; bottom: 4.6em; left: 0; display: flex; align-items: center; gap: .7rem; width: max-content; max-width: 13.2rem; border-radius: 1.2rem; background: #fff; padding: .7rem 1.1rem .7rem .7rem; font: 600 1.0625rem/1.2 var(--sora); letter-spacing: -.01em; box-shadow: 0 0 0 1.5px #c9dcfd, 0 1.2rem 2rem -1rem rgba(10, 42, 107, .45); transform: translateX(-50%); transition: transform .25s, box-shadow .25s; }
+.module i { display: grid; flex: none; width: 2.7rem; height: 2.7rem; place-items: center; border-radius: .8rem; background: var(--principal); color: #fff; }
+.module svg { width: 1.45rem; height: 1.45rem; }
+
+/* Al señalar un módulo se ilumina su conexión. */
+@media (hover: hover) {
+  .module > span:hover { transform: translate(-50%, -.35rem); box-shadow: 0 0 0 3px var(--principal), 0 1.6rem 2.2rem -1rem rgba(10, 42, 107, .5); }
+  .scene:has([data-module]:nth-child(1) > span:hover) [data-index="0"] b { box-shadow: 0 0 0 .5em #7eb0ff, 0 0 3em .6em rgba(13, 99, 246, .75); }
+  .scene:has([data-module]:nth-child(1) > span:hover) .spoke[data-index="0"] b { background: var(--principal); }
+  .scene:has([data-module]:nth-child(1) > span:hover) .node[data-index="0"] b { transform: scale(1.22); }
+  .scene:has([data-module]:nth-child(2) > span:hover) [data-index="1"] b { box-shadow: 0 0 0 .5em #7eb0ff, 0 0 3em .6em rgba(13, 99, 246, .75); }
+  .scene:has([data-module]:nth-child(2) > span:hover) .spoke[data-index="1"] b { background: var(--principal); }
+  .scene:has([data-module]:nth-child(2) > span:hover) .node[data-index="1"] b { transform: scale(1.22); }
+  .scene:has([data-module]:nth-child(3) > span:hover) [data-index="2"] b { box-shadow: 0 0 0 .5em #7eb0ff, 0 0 3em .6em rgba(13, 99, 246, .75); }
+  .scene:has([data-module]:nth-child(3) > span:hover) .spoke[data-index="2"] b { background: var(--principal); }
+  .scene:has([data-module]:nth-child(3) > span:hover) .node[data-index="2"] b { transform: scale(1.22); }
+  .scene:has([data-module]:nth-child(4) > span:hover) [data-index="3"] b { box-shadow: 0 0 0 .5em #7eb0ff, 0 0 3em .6em rgba(13, 99, 246, .75); }
+  .scene:has([data-module]:nth-child(4) > span:hover) .spoke[data-index="3"] b { background: var(--principal); }
+  .scene:has([data-module]:nth-child(4) > span:hover) .node[data-index="3"] b { transform: scale(1.22); }
+}
+
+@media (min-width: 1100px) and (max-width: 1339px) { .inner { grid-template-columns: 23rem 1fr; } .copy.copy h2 { font-size: 2.6rem; } .module > span { max-width: 11.4rem; font-size: .9375rem; } .module i { width: 2.2rem; height: 2.2rem; } }
+@media (min-width: 1100px) and (max-height: 820px) { .inner { min-height: 36rem; } .module > span { font-size: .9375rem; max-width: 11.4rem; } .module i { width: 2.2rem; height: 2.2rem; } }
+@media (max-width: 1099px) {
+  .inner { display: block; height: auto; min-height: 0; max-height: none; padding: 4rem 1.25rem 3.5rem; }
+  .copy { max-width: 40rem; margin: 0 auto; text-align: center; }
+  .copy.copy h2 { font-size: clamp(2rem, 7.4vw, 3rem); }
+  .copy > p { max-width: none; }
+  .action { width: 100%; max-width: 24rem; margin-top: 1.4rem; }
+  .scene { width: 35em; height: 44em; margin: 3.4em auto 0; font-size: min(2.564vw, 16px); }
+  .object { left: 50%; top: 21.3em; }
+  .rig, .module, .sign, .astro, .node { transform: var(--tall); }
+  .spoke { display: none; }
+  .spoke[data-view="tall"] { display: block; }
+  .sign { display: none; }
+  .astro { left: -2.6em; top: -8.6em; width: 5.2em; }
+  .module::before { height: 2.4em; }
+  .module > span { bottom: 2.6em; flex-direction: column; gap: .4rem; width: 8.5rem; padding: .7rem .5rem; font-size: .9375rem; text-align: center; }
+  .module i { width: 2.2rem; height: 2.2rem; }
+  /* Los dos del frente cuelgan hacia abajo para no tapar el negocio. */
+  .module[data-hangs]::before { bottom: auto; top: .6em; }
+  .module[data-hangs] > span { bottom: auto; top: 2.8em; }
+}

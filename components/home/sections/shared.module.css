@@ -1,0 +1,18 @@
+/* Lo que comparten las cuatro secciones finales del inicio. */
+.title.title { font: 600 clamp(2.4rem, min(3.9vw, 7.2svh), 3.75rem)/1.05 var(--sora); letter-spacing: -.035em; text-wrap: balance; }
+.lead { margin-top: 1.1rem; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; border-radius: 4rem; background: var(--principal); padding: 0 1.6rem; color: #fff; font-size: 1rem; font-weight: 600; white-space: nowrap; transition: background .2s, box-shadow .2s; }
+.button:hover { background: #0a4fd0; }
+.button svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.button[data-kind="linea"] { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.button[data-kind="linea"]:hover { background: rgba(126, 176, 255, .18); }
+/* Escena corta: en computadora queda fija mientras avanza; nunca más de una pantalla y media. Los enlaces del menú llegan a la escena ya completa. */
+.track { position: relative; }
+.stage { position: relative; overflow: hidden; }
+@media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .track { height: calc(100svh + var(--hold)); scroll-margin-top: calc(-5rem - var(--hold) * .97); }
+  .stage.stage { position: sticky; top: 0; height: 100svh; min-height: 0; max-height: none; }
+}
+@media (min-width: 1100px) and (scripting: none) { .track.track { height: auto; } .stage.stage { position: relative; } }
+@media (max-width: 1099px) { .title.title { font-size: clamp(2rem, 7.4vw, 3rem); } }

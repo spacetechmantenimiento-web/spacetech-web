@@ -15,9 +15,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["Inter", "SF Pro Display", "Segoe UI", "system-ui", "sans-serif"],
-        display: ["var(--font-sora)", "Inter", "system-ui", "sans-serif"],
-        // Solo para secciones que todavía no se rediseñan (se retira en la Fase 4).
-        space: ["Space Grotesk", "Inter", "system-ui", "sans-serif"]
+        display: ["var(--font-sora)", "Inter", "system-ui", "sans-serif"]
       }
     }
   },

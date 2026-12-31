@@ -86,11 +86,11 @@ assert.match(reduced, /\.launch \{ height: auto/);
 assert.match(reduced, /\.inside[^{]*\{ display: none/);
 assert.ok(!fs.existsSync("app/borrador"), "La ruta temporal /borrador ya no existe");
 
-// 6. El menú lleva a secciones que existen y ya nadie enlaza a #soluciones.
+// 6. El menú lleva a secciones que existen (Proyectos y Soporte los revisa test-home-sections) y ya nadie enlaza a #soluciones.
 const files = fs.globSync("{app,components}/**/*.{ts,tsx}").filter(file => !/scroll-story|cinematic-journey/.test(file));
 const source = files.map(file => fs.readFileSync(file, "utf8")).join("\n");
 assert.ok(!source.includes("#soluciones"));
-for (const id of ["servicios", "proyectos", "soporte", "nosotros", "contacto"]) {
+for (const id of ["servicios", "nosotros", "contacto"]) {
   assert.ok(source.includes(`href: "#${id}"`), `El menú incluye #${id}`);
   assert.ok(source.includes(`id="${id}"`), `Existe la sección #${id}`);
 }

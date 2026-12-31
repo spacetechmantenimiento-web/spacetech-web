@@ -3,10 +3,6 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
-import "@fontsource/space-grotesk/400.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -25,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.spacetech.com.mx"),
   title: "Space Tech | Soluciones Tecnológicas y Desarrollo Web en CDMX",
   description:
-    "Space Tech ofrece soporte técnico profesional, mantenimiento de computadoras, desarrollo web, sistemas administrativos, automatización y soluciones digitales para empresas y particulares en Ciudad de México.",
+    "SpaceTech desarrolla puntos de venta, sitios web, software a medida y automatización para negocios en CDMX. También da soporte técnico a tus computadoras.",
   applicationName: "Space Tech",
   authors: [{ name: "Space Tech" }],
   creator: "Space Tech",
@@ -33,11 +29,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   keywords: [
     "Space Tech",
+    "desarrollo web CDMX",
+    "software a medida",
     "servicio técnico CDMX",
     "mantenimiento de laptops",
-    "desarrollo web CDMX",
-    "recuperación de datos",
-    "software a medida"
+    "recuperación de datos"
   ],
   alternates: {
     canonical: "https://www.spacetech.com.mx"

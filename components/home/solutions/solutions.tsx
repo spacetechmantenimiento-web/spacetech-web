@@ -4,12 +4,16 @@ import dynamic from "next/dynamic";
 import { useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { mostrarProyectos } from "@/components/home/site-data";
 import { HOLDS, solutions } from "./solutions-data";
 import styles from "./solutions.module.css";
 
 /** El equipo ilustrado se descarga cuando la sección se acerca; los textos y botones ya vienen en el HTML. */
 const SolutionsStage = dynamic(() => import("./stage").then(module => module.SolutionsStage), { ssr: false });
 const StillEquipment = dynamic(() => import("./stage").then(module => module.StillEquipment), { ssr: false });
+
+/** La sección que sigue: a ella llevan los enlaces para saltar la escena. */
+const next = mostrarProyectos ? { id: "proyectos", name: "Proyectos" } : { id: "soporte", name: "Soporte y PC" };
 
 /** Sin JavaScript: las cuatro soluciones como texto, con sus botones. */
 const noScript = `[data-solutions-track]{display:block!important;height:auto!important}[data-solutions-stage],[data-solutions-frame]{position:static!important;height:auto!important;min-height:0!important;container-type:normal!important}[data-solution-caption]{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;padding:2rem 1.5rem}[data-solution-caption]>*{position:static!important;transform:none!important;margin-top:1rem}[data-solutions-steps],[data-solutions-skip]{display:none!important}`;
@@ -45,13 +49,13 @@ export function Solutions() {
     window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + (track.offsetHeight - stage.offsetHeight) * HOLDS[index], behavior });
   };
   const skip = (event: MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById("proyectos");
+    const target = document.getElementById(next.id);
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: "instant", block: "start" });
     target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
-    history.replaceState(null, "", "#proyectos");
+    history.replaceState(null, "", `#${next.id}`);
   };
 
   return (
@@ -59,7 +63,7 @@ export function Solutions() {
       <noscript><style>{noScript}</style></noscript>
       <header className={styles.header}>
         <h2 id="solutions-title">Una pantalla, cuatro soluciones.</h2>
-        <a href="#proyectos" onClick={skip}>Saltar a Proyectos <ArrowDown aria-hidden /></a>
+        <a href={`#${next.id}`} onClick={skip}>Saltar a {next.name} <ArrowDown aria-hidden /></a>
       </header>
 
       <div data-fixed-scene>
@@ -74,7 +78,7 @@ export function Solutions() {
             </ol>
           </div>
         </div>
-        <div className={styles.skip} data-solutions-skip><a href="#proyectos" onClick={skip}>Saltar animación</a></div>
+        <div className={styles.skip} data-solutions-skip><a href={`#${next.id}`} onClick={skip}>Saltar animación</a></div>
       </div>
 
       {still && <div>{solutions.map(({ id, name }, index) => <article key={id} className={`${styles.stage} ${styles.stillScene}`} aria-label={name}>

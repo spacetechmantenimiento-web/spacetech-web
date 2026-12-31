@@ -72,7 +72,7 @@ assert.ok((source.match(/Demostración/g) ?? []).length >= 5, "Cada escena lleva
 const css = fs.readFileSync(`${folder}/solutions.module.css`, "utf8");
 assert.deepEqual([...css.matchAll(/\.track \{[^}]*height: (\d+)svh/g)].map(match => Number(match[1])), [350, 450, 500]);
 assert.match(css.slice(css.indexOf("prefers-reduced-motion: reduce")), /\.track \{ display: none/);
-assert.ok(source.includes("StillEquipment") && source.includes("Saltar animación") && source.includes("Saltar a Proyectos"));
+assert.ok(source.includes("StillEquipment") && source.includes("Saltar animación") && source.includes("Saltar a {next.name}"));
 const page = fs.readFileSync("components/landing-page.tsx", "utf8");
-assert.ok(page.indexOf("<Solutions />") > page.indexOf("<Launch />") && page.indexOf("<Solutions />") < page.indexOf("<ProjectsSection />"));
+assert.ok(page.indexOf("<Solutions />") > page.indexOf("<Launch />") && page.indexOf("<Solutions />") < page.indexOf("<Care />"));
 console.log(`Soluciones: ${SAMPLES} posiciones sin saltos en 2 composiciones, cuatro escenas completas, textos, enlaces y recorrido correctos.`);

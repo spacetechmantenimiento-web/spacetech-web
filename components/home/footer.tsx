@@ -11,7 +11,7 @@ export function Footer({ homeHref = "" }: { homeHref?: string } = {}) {
         </div>
         <nav aria-label="Navegación del pie de página">
           <p className="footer-label">Explora</p>
-          <div className="footer-nav mt-5 grid">{navItems.map((item) => <a key={item.href} href={`${homeHref}${item.href}`} className="footer-link">{item.label}</a>)}</div>
+          <div className="footer-nav mt-5 grid">{navItems.map((item) => <a key={item.href} href={item.href.startsWith("#") ? `${homeHref}${item.href}` : item.href} className="footer-link">{item.label}</a>)}</div>
         </nav>
         <div className="footer-contact">
           <p className="footer-label">Contacto</p>

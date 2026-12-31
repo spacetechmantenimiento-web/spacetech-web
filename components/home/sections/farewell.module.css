@@ -1,0 +1,28 @@
+/* Cierre: el mismo espacio de la portada. */
+.farewell { --hold: 60svh; background: var(--noche); color: #fff; }
+.stage { isolation: isolate; height: 100svh; min-height: 40rem; max-height: 64rem; font-size: min(.694vw, 1.111svh); }
+.copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: max(8rem, 21svh) 1.25rem 0; text-align: center; font-size: 1rem; }
+.copy h2 { max-width: 17ch; font-size: clamp(2.8rem, min(5vw, 9svh), 5rem); }
+.copy p { max-width: 34rem; color: #d3dcee; text-wrap: balance; }
+.actions { position: relative; display: flex; gap: .9rem; margin-top: 2rem; }
+/* La estela cuelga de los botones: así siempre termina junto a ellos. */
+.flight { position: absolute; right: 0; top: 0; z-index: -1; width: 0; height: 0; font-size: min(.694vw, 1.111svh); }
+.flight svg { position: absolute; right: -14em; top: -9em; width: 90em; height: 60em; }
+.flight svg[data-view="tall"] { display: none; }
+.zone { position: absolute; right: -14em; top: -9em; width: 90em; height: 60em; }
+/* Gira sobre su cola: de ahí sale la estela. */
+.rocket { position: absolute; left: 9.6em; top: -10.4em; width: 9.6em; max-width: none; height: auto; transform-origin: 16% 88%; }
+.astro { position: absolute; z-index: 1; left: calc(50% - 53em); bottom: 8.4em; width: 14em; max-width: none; height: auto; transform: rotate(-1deg); transform-origin: 50% 100%; }
+
+@media (max-width: 1099px) {
+  .stage { height: 92svh; min-height: 42rem; font-size: min(2.564vw, 15px); }
+  .copy { padding-top: 5.5rem; }
+  .copy h2 { font-size: clamp(2.3rem, 9vw, 4rem); }
+  .actions { flex-direction: column; align-self: stretch; width: 100%; max-width: 24rem; margin: 1.6rem auto 0; gap: .75rem; }
+  .flight { right: 50%; top: 100%; font-size: min(2.564vw, 15px); }
+  .flight svg { display: none; }
+  .flight svg[data-view="tall"] { display: block; right: -14.6em; top: 0; width: 35em; height: 35em; }
+  .zone { right: -14.6em; top: 0; width: 35em; height: 35em; }
+  .rocket { left: 10.6em; top: 2.2em; width: 7em; }
+  .astro { left: calc(50% - 15.4em); bottom: 6.6em; width: 9.6em; }
+}

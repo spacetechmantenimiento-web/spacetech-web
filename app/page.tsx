@@ -9,7 +9,7 @@ const structuredData = {
   telephone: "+52 56 5574 5468",
   email: "contacto@spacetech.com.mx",
   description:
-    "Soporte técnico, desarrollo web, software y soluciones tecnológicas para personas y negocios en Ciudad de México.",
+    "Desarrollo web, software, soluciones tecnológicas y soporte técnico para negocios y personas en Ciudad de México.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Eje 1 Nte. 135",
@@ -31,12 +31,12 @@ const structuredData = {
     }
   ],
   knowsAbout: [
-    "Soporte técnico",
-    "Mantenimiento de computadoras",
+    "Sistemas administrativos",
     "Desarrollo web",
     "Software a medida",
-    "Sistemas administrativos",
-    "Automatización"
+    "Automatización",
+    "Soporte técnico",
+    "Mantenimiento de computadoras"
   ]
 };
 

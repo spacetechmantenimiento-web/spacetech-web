@@ -1,0 +1,95 @@
+/* Soporte y PC. 1em de la escena = 10px en 1440x900 y en 390x844. */
+.care { position: relative; isolation: isolate; overflow: hidden; background: var(--noche); color: #fff; }
+@media (min-width: 1100px) { .care { scroll-margin-top: -5rem; } }
+.inner { position: relative; display: grid; grid-template: 1fr auto / 27rem 1fr; height: 100svh; min-height: 43rem; max-height: 66rem; padding: 6.5rem max(3rem, calc((100vw - 84rem) / 2)) 2.5rem; }
+.title { align-self: center; }
+.scene { position: relative; justify-self: end; align-self: end; width: 86em; height: 40em; margin-bottom: 3.6em; font-size: min(.694vw, 1.111svh); pointer-events: none; }
+.pad { position: absolute; left: 0; bottom: -3.4em; width: 86em; height: 23.6em; }
+.astro { position: absolute; left: 37em; bottom: 6.6em; width: 20em; max-width: none; height: auto; }
+.view { position: absolute; left: 0; top: 0; display: block; perspective: 190em; }
+.laptop, .tower { position: absolute; left: 0; top: 0; display: block; transform-style: preserve-3d; }
+.laptopView { font-size: .56em; left: calc(21em / .56); top: calc(32.4em / .56); }
+.laptop { transform: rotateX(-17deg) rotateY(24deg); }
+.laptop > [data-w] { visibility: hidden; }
+.laptop > [data-w="tray"] { visibility: visible; transform: translateY(-1.7em); }
+.laptop > [data-w="deck"] { visibility: visible; transform: translateY(-2.7em); }
+.laptop > [data-w="lid"] { visibility: visible; transform: translate3d(0, -2.4em, -19.4em) rotateX(-14deg); }
+.under { position: absolute; left: -40em; top: -28em; width: 80em; height: 56em; background: radial-gradient(closest-side, rgba(3, 9, 30, .7) 45%, transparent); transform: rotateX(90deg); }
+.scenery { position: absolute; inset: 0; }
+.beam { position: absolute; left: -21em; top: -39em; width: 42em; height: 38em; background: linear-gradient(rgba(126, 176, 255, 0), rgba(126, 176, 255, .5) 75%, rgba(200, 224, 255, .95)); opacity: 0; transform: translateX(30em) rotateY(90deg); }
+.off { position: absolute; inset: 0; opacity: 0; }
+/* Al llegar, una sola vez: la laptop se abre, el haz la revisa y la torre enciende. */
+.care[data-seen="false"] .laptop > [data-w="lid"] { transform: translate3d(0, -2.4em, -19.4em) rotateX(-88deg); }
+.care[data-seen="false"] .off { opacity: 1; }
+.care[data-seen="true"] .laptop > [data-w="lid"] { transition: transform .95s cubic-bezier(.3, .9, .4, 1.08); }
+.care[data-seen="true"] .off { transition: opacity .35s .75s; }
+.care[data-seen="true"] .beam { animation: scan 1.5s 1.05s cubic-bezier(.45, .05, .55, .95); }
+@keyframes scan { from { opacity: 0; transform: translateX(-30em) rotateY(90deg); } 12%, 88% { opacity: 1; } to { opacity: 0; transform: translateX(30em) rotateY(90deg); } }
+.care[data-seen="true"] .laptop li svg { animation: tick .35s 1.35s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+.care[data-seen="true"] .laptop li:nth-child(2) svg { animation-delay: 1.6s; } .care[data-seen="true"] .laptop li:nth-child(3) svg { animation-delay: 1.85s; } .care[data-seen="true"] .laptop li:nth-child(4) svg { animation-delay: 2.1s; }
+@keyframes tick { from { opacity: 0; transform: scale(.2); } }
+.towerView [class*="back"]::after { content: ""; position: absolute; inset: 0; background: #050b1f; opacity: 0; transition: opacity .6s; }
+.care:is([data-seen="false"], [data-lights="false"]) .towerView [class*="back"]::after { opacity: .6; }
+.care:is([data-seen="false"], [data-lights="false"]) .towerView [data-purpose] { --ring: #5b7ab8; --light: #16306e; }
+.care:is([data-seen="false"], [data-lights="false"]) .towerView [class*="blades"] { opacity: .5; }
+.care[data-live="true"][data-lights="true"] .towerView [class*="blades"] { animation-play-state: running; }
+.towerView { font-size: .47em; left: calc(70.6em / .47); top: calc(30.6em / .47); }
+.tower { transform: rotateX(-15deg) rotateY(-30deg); }
+
+/* ---------- Tarjetas ---------- */
+.cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { position: relative; display: grid; grid-template-columns: 1fr 48%; height: clamp(11.5rem, 25svh, 15rem); overflow: hidden; border-radius: 1.75rem; background: #fff; color: var(--profundo); box-shadow: 0 1.6rem 3rem -1.4rem rgba(2, 8, 30, .8); transition: transform .3s cubic-bezier(.2, .9, .3, 1.2), box-shadow .3s; }
+.card:hover, .card:focus-visible { transform: translateY(-.6rem); box-shadow: 0 0 0 3px #7eb0ff, 0 2.4rem 3.6rem -1.4rem rgba(2, 8, 30, .9); }
+.card:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.words { display: flex; flex-direction: column; padding: 1.5rem 0 1.4rem 1.6rem; }
+.words strong { font: 600 clamp(1.25rem, 1.6vw, 1.5rem)/1.15 var(--sora); letter-spacing: -.02em; }
+.words > span { margin-top: .55rem; font-size: 1.0625rem; line-height: 1.4; color: #33488a; text-wrap: balance; }
+.words i { display: grid; width: 2.6rem; height: 2.6rem; margin-top: auto; place-items: center; border-radius: 50%; background: var(--principal); color: #fff; }
+.words svg { width: 1.25rem; height: 1.25rem; }
+.tile { position: relative; display: block; }
+.art { position: absolute; inset: 0; display: block; overflow: hidden; font-size: min(.694vw, 1.111svh, 10px); background: radial-gradient(ellipse at 50% 60%, #fff, #d6e4fd 85%); clip-path: ellipse(100% 120% at 100% 50%); }
+.art .cardLaptop.cardLaptop { left: 50%; top: 46%; font-size: .26em; }
+.cardTower { left: 57%; top: 86%; font-size: .3em; }
+.cardTower [data-pc="glass"] { visibility: hidden; }
+.on { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+/* Demostraciones: con el cursor, con el teclado o, sin cursor, al llegar al centro de la pantalla. */
+/* 1. El ventilador vuelve a su lugar y la laptop enciende. */
+.cardLaptop [data-w="fan"] { transition: transform .5s cubic-bezier(.3, .9, .4, 1.1); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .cardLaptop [data-w="fan"] { transform: translate3d(-20.6em, -2.5em, -8em); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .cardLaptop [data-part="blades"] { animation: turn 1.6s .45s cubic-bezier(.3, .1, .2, 1); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .on { opacity: 1; transition-delay: .5s; }
+@keyframes turn { to { transform: rotate(1080deg); } }
+/* 2. La tarjeta gráfica se alinea por fuera del gabinete y después entra derecha. */
+.cardTower [data-pc="gpu"] { translate: -11.4em -.6em 0; transform: translate3d(-3.6em, -13.4em, 26em) !important; transition: translate .35s .35s ease-in-out, transform .35s cubic-bezier(.3, .9, .4, 1.05); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .cardTower [data-pc="gpu"] { translate: 0 0 0; transform: translate3d(-3.6em, -13.4em, 3em) !important; transition: translate .35s ease-in-out, transform .4s .35s cubic-bezier(.3, .9, .4, 1.05); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .cardTower [class*="blades"] { animation-play-state: running; }
+/* 3. La ruta avanza y un punto la recorre. */
+.route b { position: absolute; left: 0; top: -.75em; width: 1.8em; height: 1.8em; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 .5em var(--principal); opacity: 0; }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .route b { animation: ride 1.7s ease-in-out; }
+@keyframes ride { from { opacity: 0; transform: translateX(0); } 12%, 85% { opacity: 1; } to { opacity: 0; transform: translateX(17em); } }
+.cardHouse, .cardBusiness { transition: transform .35s cubic-bezier(.2, .9, .3, 1.4); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .cardHouse { transform: translateY(-1.4em); }
+.card:is(:hover, :focus-visible, [data-demo="true"]) .cardBusiness { transform: translateY(-1.4em); transition-delay: .7s; }
+.cardHouse { left: 27%; top: 101%; font-size: .42em; }
+.cardBusiness { left: 67%; top: 93%; font-size: .42em; }
+.route { position: absolute; left: 0; right: 0; bottom: 1.7em; height: .3em; background: repeating-linear-gradient(90deg, var(--principal) 0 1em, transparent 1em 1.8em); }
+
+@media (min-width: 1100px) and (max-width: 1339px) { .inner { grid-template-columns: 21rem 1fr; } .words strong { font-size: 1.2rem; } .words > span { font-size: 1rem; } .words { padding-left: 1.2rem; } }
+@media (min-width: 1100px) and (max-height: 820px) { .inner { padding: 5.5rem max(3rem, calc((100vw - 84rem) / 2)) 1.5rem; min-height: 38rem; } .words { padding-top: 1.1rem; padding-bottom: 1rem; } .words i { width: 2.2rem; height: 2.2rem; } }
+@media (max-width: 1099px) {
+  .inner { grid-template: auto auto auto / 1fr; height: auto; min-height: 0; max-height: none; padding: 4rem 1.25rem 3rem; }
+  .title { text-align: center; }
+  .scene { justify-self: center; width: 35em; height: 27em; margin: .5em 0 4em; font-size: min(2.564vw, 17px); }
+  .pad { left: -2em; bottom: -2.2em; width: 39em; height: 10.7em; }
+  .astro { left: 11.4em; bottom: 4.6em; width: 12em; }
+  .laptopView { font-size: .27em; left: calc(9em / .27); top: calc(25.4em / .27); }
+  .towerView { font-size: .235em; left: calc(28.6em / .235); top: calc(23.8em / .235); }
+  .cards { grid-template-columns: 1fr; gap: .9rem; width: 100%; max-width: 40rem; margin: 0 auto; }
+  .card { height: 10.4rem; border-radius: 1.4rem; grid-template-columns: 1fr 44%; }
+  .words { padding: 1.05rem 0 1rem 1.15rem; }
+  .words strong { font-size: 1.1875rem; }
+  .words > span { margin-top: .35rem; font-size: 1rem; line-height: 1.35; }
+  .words i { width: 2.1rem; height: 2.1rem; }
+  .art { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .care :is(.card, .on, .art [data-w], .art [data-pc], .art [data-part], .art [class*="blades"], .route b, .cardHouse, .cardBusiness) { transition: none; animation: none !important; } }
